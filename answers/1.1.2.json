@@ -1,0 +1,188 @@
+{
+  "qid": "1.1.2",
+  "total_blanks": 18,
+  "matched_blanks": 18,
+  "score_hint_total": 20.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 4,
+      "blank": 0,
+      "skeleton_line": "data = _____________",
+      "expected": "pd.read_csv('sensor_data.csv')",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 读取数据集 2分"
+    },
+    {
+      "cell": 1,
+      "line": 2,
+      "blank": 0,
+      "skeleton_line": "sensor_stats = _____________(_____________)['Value']._____________",
+      "expected": "data.groupby",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 对传感器类型进行分组，并计算每个组的数据数量和平均值 3分"
+    },
+    {
+      "cell": 1,
+      "line": 2,
+      "blank": 1,
+      "skeleton_line": "sensor_stats = _____________(_____________)['Value']._____________",
+      "expected": "'SensorType'",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 对传感器类型进行分组，并计算每个组的数据数量和平均值 3分"
+    },
+    {
+      "cell": 1,
+      "line": 2,
+      "blank": 2,
+      "skeleton_line": "sensor_stats = _____________(_____________)['Value']._____________",
+      "expected": "agg(['count', 'mean'])",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 对传感器类型进行分组，并计算每个组的数据数量和平均值 3分"
+    },
+    {
+      "cell": 2,
+      "line": 2,
+      "blank": 0,
+      "skeleton_line": "location_stats = data[data['SensorType']._____________._____________['Value'].mean().unstack()",
+      "expected": "isin(['Temperature', 'Humidity'])]",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 筛选出温度和湿度数据，然后按位置和传感器类型分组，计算每个组的平均值 2分"
+    },
+    {
+      "cell": 2,
+      "line": 2,
+      "blank": 1,
+      "skeleton_line": "location_stats = data[data['SensorType']._____________._____________['Value'].mean().unstack()",
+      "expected": "groupby(['Location', 'SensorType'])",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 筛选出温度和湿度数据，然后按位置和传感器类型分组，计算每个组的平均值 2分"
+    },
+    {
+      "cell": 3,
+      "line": 2,
+      "blank": 0,
+      "skeleton_line": "data['is_abnormal'] = _____________(",
+      "expected": "np.where",
+      "low_confidence": false,
+      "score": 3.0,
+      "section": "# 标记异常值 3分"
+    },
+    {
+      "cell": 3,
+      "line": 3,
+      "blank": 0,
+      "skeleton_line": "    ((_____________) & ((data['Value'] < -10) | (data['Value'] > 50))) |",
+      "expected": "data['SensorType'] == 'Temperature'",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 3,
+      "line": 4,
+      "blank": 0,
+      "skeleton_line": "    ((_____________) & ((data['Value'] < 0) | (data['Value'] > 100))),",
+      "expected": "data['SensorType'] == 'Humidity'",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 3,
+      "line": 8,
+      "blank": 0,
+      "skeleton_line": "print(\"异常值数量:\", data['is_abnormal']._____________)",
+      "expected": "sum()",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 输出异常值数量 2分"
+    },
+    {
+      "cell": 3,
+      "line": 11,
+      "blank": 0,
+      "skeleton_line": "data['Value']._____________(_____________, inplace=True)",
+      "expected": "fillna",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 使用前向填充和后向填充的方法填补缺失值 4分"
+    },
+    {
+      "cell": 3,
+      "line": 11,
+      "blank": 1,
+      "skeleton_line": "data['Value']._____________(_____________, inplace=True)",
+      "expected": "method='ffill'",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 使用前向填充和后向填充的方法填补缺失值 4分"
+    },
+    {
+      "cell": 3,
+      "line": 12,
+      "blank": 0,
+      "skeleton_line": "data['Value']._____________(_____________, inplace=True)",
+      "expected": "fillna",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 3,
+      "line": 12,
+      "blank": 1,
+      "skeleton_line": "data['Value']._____________(_____________, inplace=True)",
+      "expected": "method='bfill'",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 3,
+      "line": 15,
+      "blank": 0,
+      "skeleton_line": "cleaned_data = _____________(_____________=['is_abnormal'])",
+      "expected": "data.drop",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 删除用于标记异常值的列，并将清洗后的数据保存到新的CSV文件中 4分"
+    },
+    {
+      "cell": 3,
+      "line": 15,
+      "blank": 1,
+      "skeleton_line": "cleaned_data = _____________(_____________=['is_abnormal'])",
+      "expected": "columns",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 删除用于标记异常值的列，并将清洗后的数据保存到新的CSV文件中 4分"
+    },
+    {
+      "cell": 3,
+      "line": 16,
+      "blank": 0,
+      "skeleton_line": "_____________('cleaned_sensor_data.csv', _____________)",
+      "expected": "cleaned_data.to_csv",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 3,
+      "line": 16,
+      "blank": 1,
+      "skeleton_line": "_____________('cleaned_sensor_data.csv', _____________)",
+      "expected": "index=False",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "qid": "2.2.5",
+  "total_blanks": 17,
+  "matched_blanks": 17,
+  "score_hint_total": 0.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 7,
+      "blank": 0,
+      "skeleton_line": "df = __________",
+      "expected": "pd.read_csv('fitness analysis.csv')",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 10,
+      "blank": 0,
+      "skeleton_line": "print(__________)",
+      "expected": "df.head()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 14,
+      "blank": 0,
+      "skeleton_line": "X = __________(X)  # 将分类变量转为数值变量",
+      "expected": "pd.get_dummies",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 17,
+      "blank": 0,
+      "skeleton_line": "y = __________  ",
+      "expected": "df['daily_steps']",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 20,
+      "blank": 0,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "train_test_split",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 20,
+      "blank": 1,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "X, y, test_size=0.2",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 23,
+      "blank": 0,
+      "skeleton_line": "__________ = __________(random_state=42)",
+      "expected": "dt_model",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 23,
+      "blank": 1,
+      "skeleton_line": "__________ = __________(random_state=42)",
+      "expected": "DecisionTreeRegressor",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 25,
+      "blank": 0,
+      "skeleton_line": "__________",
+      "expected": "dt_model.fit(X_train, y_train)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 29,
+      "blank": 0,
+      "skeleton_line": "    pickle.__________",
+      "expected": "dump(dt_model, model_file)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 32,
+      "blank": 0,
+      "skeleton_line": "y_pred = __________",
+      "expected": "dt_model.predict(X_test)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 37,
+      "blank": 0,
+      "skeleton_line": "__________(__________, index=False, sep='\\t')  ",
+      "expected": "results.to_csv",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 37,
+      "blank": 1,
+      "skeleton_line": "__________(__________, index=False, sep='\\t')  ",
+      "expected": "results_filename",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 41,
+      "blank": 0,
+      "skeleton_line": "with open(__________) as f:",
+      "expected": "report_filename, 'w'",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 42,
+      "blank": 0,
+      "skeleton_line": "    f.write(f'均方误差: {__________}\\n')",
+      "expected": "mean_squared_error(y_test, y_pred)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 43,
+      "blank": 0,
+      "skeleton_line": "    f.write(f'平均绝对误差: {__________}\\n')",
+      "expected": "mean_absolute_error(y_test, y_pred)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 44,
+      "blank": 0,
+      "skeleton_line": "    f.write(f'决定系数: {__________}\\n')",
+      "expected": "r2_score(y_test, y_pred)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}

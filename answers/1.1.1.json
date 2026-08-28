@@ -1,0 +1,228 @@
+{
+  "qid": "1.1.1",
+  "total_blanks": 22,
+  "matched_blanks": 22,
+  "score_hint_total": 22.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 4,
+      "blank": 0,
+      "skeleton_line": "data = _____________",
+      "expected": "pd.read_csv('patient_data.csv')",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 读取数据集 1分"
+    },
+    {
+      "cell": 1,
+      "line": 2,
+      "blank": 0,
+      "skeleton_line": "_____________ = _____________(_____________, '高风险患者', '低风险患者')",
+      "expected": "data['RiskLevel']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 创建新列'RiskLevel'，根据住院天数判断风险等级 3分"
+    },
+    {
+      "cell": 1,
+      "line": 2,
+      "blank": 1,
+      "skeleton_line": "_____________ = _____________(_____________, '高风险患者', '低风险患者')",
+      "expected": "np.where",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 创建新列'RiskLevel'，根据住院天数判断风险等级 3分"
+    },
+    {
+      "cell": 1,
+      "line": 2,
+      "blank": 2,
+      "skeleton_line": "_____________ = _____________(_____________, '高风险患者', '低风险患者')",
+      "expected": "data['DaysInHospital'] > 7",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 创建新列'RiskLevel'，根据住院天数判断风险等级 3分"
+    },
+    {
+      "cell": 1,
+      "line": 4,
+      "blank": 0,
+      "skeleton_line": "risk_counts = data_____________._____________",
+      "expected": "['RiskLevel']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 统计不同风险等级的患者数量 2分"
+    },
+    {
+      "cell": 1,
+      "line": 4,
+      "blank": 1,
+      "skeleton_line": "risk_counts = data_____________._____________",
+      "expected": "value_counts()",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 统计不同风险等级的患者数量 2分"
+    },
+    {
+      "cell": 1,
+      "line": 6,
+      "blank": 0,
+      "skeleton_line": "high_risk_ratio = risk_counts['高风险患者'] / _____________",
+      "expected": "len(data)",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 计算高风险患者占比 1分"
+    },
+    {
+      "cell": 1,
+      "line": 8,
+      "blank": 0,
+      "skeleton_line": "low_risk_ratio = risk_counts['低风险患者'] / _____________",
+      "expected": "len(data)",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 计算低风险患者占比 1分"
+    },
+    {
+      "cell": 2,
+      "line": 5,
+      "blank": 0,
+      "skeleton_line": "data['BMIRange'] = _____________(_____________, _____________, _____________, right=False)  # 使用左闭右开区间",
+      "expected": "pd.cut",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 根据BMI值划分指定区间 4分"
+    },
+    {
+      "cell": 2,
+      "line": 5,
+      "blank": 1,
+      "skeleton_line": "data['BMIRange'] = _____________(_____________, _____________, _____________, right=False)  # 使用左闭右开区间",
+      "expected": "data['BMI']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 根据BMI值划分指定区间 4分"
+    },
+    {
+      "cell": 2,
+      "line": 5,
+      "blank": 2,
+      "skeleton_line": "data['BMIRange'] = _____________(_____________, _____________, _____________, right=False)  # 使用左闭右开区间",
+      "expected": "bins=bmi_bins",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 根据BMI值划分指定区间 4分"
+    },
+    {
+      "cell": 2,
+      "line": 5,
+      "blank": 3,
+      "skeleton_line": "data['BMIRange'] = _____________(_____________, _____________, _____________, right=False)  # 使用左闭右开区间",
+      "expected": "labels=bmi_labels",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 根据BMI值划分指定区间 4分"
+    },
+    {
+      "cell": 2,
+      "line": 7,
+      "blank": 0,
+      "skeleton_line": "bmi_risk_rate = _____________(_____________)['RiskLevel'].apply(lambda x: (x == '高风险患者').mean())",
+      "expected": "data.groupby",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 计算每个BMI区间中高风险患者的比例 2分"
+    },
+    {
+      "cell": 2,
+      "line": 7,
+      "blank": 1,
+      "skeleton_line": "bmi_risk_rate = _____________(_____________)['RiskLevel'].apply(lambda x: (x == '高风险患者').mean())",
+      "expected": "'BMIRange'",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 计算每个BMI区间中高风险患者的比例 2分"
+    },
+    {
+      "cell": 2,
+      "line": 9,
+      "blank": 0,
+      "skeleton_line": "bmi_patient_count = data_____________",
+      "expected": "['BMIRange'].value_counts()",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 统计每个BMI区间的患者数量 1分"
+    },
+    {
+      "cell": 3,
+      "line": 5,
+      "blank": 0,
+      "skeleton_line": "data['AgeRange'] = _____________(_____________, _____________, _____________, right=False)  # 使用左闭右开区间",
+      "expected": "pd.cut",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 根据年龄值划分指定区间 4分"
+    },
+    {
+      "cell": 3,
+      "line": 5,
+      "blank": 1,
+      "skeleton_line": "data['AgeRange'] = _____________(_____________, _____________, _____________, right=False)  # 使用左闭右开区间",
+      "expected": "data['Age']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 根据年龄值划分指定区间 4分"
+    },
+    {
+      "cell": 3,
+      "line": 5,
+      "blank": 2,
+      "skeleton_line": "data['AgeRange'] = _____________(_____________, _____________, _____________, right=False)  # 使用左闭右开区间",
+      "expected": "bins=age_bins",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 根据年龄值划分指定区间 4分"
+    },
+    {
+      "cell": 3,
+      "line": 5,
+      "blank": 3,
+      "skeleton_line": "data['AgeRange'] = _____________(_____________, _____________, _____________, right=False)  # 使用左闭右开区间",
+      "expected": "labels=age_labels",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 根据年龄值划分指定区间 4分"
+    },
+    {
+      "cell": 3,
+      "line": 7,
+      "blank": 0,
+      "skeleton_line": "age_risk_rate = _____________(_____________)['RiskLevel'].apply(lambda x: (x == '高风险患者').mean())",
+      "expected": "data.groupby",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 计算每个年龄区间中高风险患者的比例 2分"
+    },
+    {
+      "cell": 3,
+      "line": 7,
+      "blank": 1,
+      "skeleton_line": "age_risk_rate = _____________(_____________)['RiskLevel'].apply(lambda x: (x == '高风险患者').mean())",
+      "expected": "'AgeRange'",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 计算每个年龄区间中高风险患者的比例 2分"
+    },
+    {
+      "cell": 3,
+      "line": 9,
+      "blank": 0,
+      "skeleton_line": "age_patient_count = data_____________",
+      "expected": "['AgeRange'].value_counts()",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 统计每个年龄区间的患者数量 1分"
+    }
+  ]
+}

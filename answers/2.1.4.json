@@ -1,0 +1,198 @@
+{
+  "qid": "2.1.4",
+  "total_blanks": 19,
+  "matched_blanks": 19,
+  "score_hint_total": 0.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 3,
+      "blank": 0,
+      "skeleton_line": "data = _________",
+      "expected": "pd.read_csv('medical_data.csv', encoding='gbk')",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 8,
+      "blank": 0,
+      "skeleton_line": "print(_________)",
+      "expected": "data.head()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 18,
+      "blank": 0,
+      "skeleton_line": "_________(_________, inplace=True)",
+      "expected": "data.rename",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 18,
+      "blank": 1,
+      "skeleton_line": "_________(_________, inplace=True)",
+      "expected": "columns={'病人ID':'患者ID'}",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 26,
+      "blank": 0,
+      "skeleton_line": "data['诊断延迟'] = _________.dt.days",
+      "expected": "(data['诊断日期'] - data['就诊日期'])",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 30,
+      "blank": 0,
+      "skeleton_line": "data = _________[(_________ >= 0) & (_________ > 0) & (_________ < 120)]",
+      "expected": "data",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 30,
+      "blank": 1,
+      "skeleton_line": "data = _________[(_________ >= 0) & (_________ > 0) & (_________ < 120)]",
+      "expected": "data['诊断延迟']",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 30,
+      "blank": 2,
+      "skeleton_line": "data = _________[(_________ >= 0) & (_________ > 0) & (_________ < 120)]",
+      "expected": "data['年龄']",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 30,
+      "blank": 3,
+      "skeleton_line": "data = _________[(_________ >= 0) & (_________ > 0) & (_________ < 120)]",
+      "expected": "data['年龄']",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 37,
+      "blank": 0,
+      "skeleton_line": "_________(inplace=True)",
+      "expected": "data.drop_duplicates",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 46,
+      "blank": 0,
+      "skeleton_line": "columns_to_normalize = [_________]",
+      "expected": "'年龄', '体重', '身高'",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 47,
+      "blank": 0,
+      "skeleton_line": "data[columns_to_normalize] = _________",
+      "expected": "scaler.fit_transform(data[columns_to_normalize])",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 64,
+      "blank": 0,
+      "skeleton_line": "_________(_________, stacked=True)",
+      "expected": "treatment_outcome_distribution.plot",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 64,
+      "blank": 1,
+      "skeleton_line": "_________(_________, stacked=True)",
+      "expected": "kind='bar'",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 74,
+      "blank": 0,
+      "skeleton_line": "_________(_________, _________)",
+      "expected": "plt.scatter",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 74,
+      "blank": 1,
+      "skeleton_line": "_________(_________, _________)",
+      "expected": "data['年龄']",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 74,
+      "blank": 2,
+      "skeleton_line": "_________(_________, _________)",
+      "expected": "data['疾病严重程度']",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 85,
+      "blank": 0,
+      "skeleton_line": "_________(_________, index=False)",
+      "expected": "data.to_csv",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 85,
+      "blank": 1,
+      "skeleton_line": "_________(_________, index=False)",
+      "expected": "output_path",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}

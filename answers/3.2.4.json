@@ -1,0 +1,98 @@
+{
+  "qid": "3.2.4",
+  "total_blanks": 9,
+  "matched_blanks": 9,
+  "score_hint_total": 12.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 22,
+      "blank": 0,
+      "skeleton_line": "session = _________________",
+      "expected": "ort.InferenceSession('flower-detection.onnx')",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 加载模型  2分"
+    },
+    {
+      "cell": 0,
+      "line": 26,
+      "blank": 0,
+      "skeleton_line": "with _________________ as f:",
+      "expected": "open('labels.txt')",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 加载类别标签 2分"
+    },
+    {
+      "cell": 0,
+      "line": 36,
+      "blank": 0,
+      "skeleton_line": "image = _________________('RGB')",
+      "expected": "Image.open('flower_test.png').convert",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 加载图片  2分"
+    },
+    {
+      "cell": 0,
+      "line": 40,
+      "blank": 0,
+      "skeleton_line": "processed_image = _________________",
+      "expected": "preprocess_image(image)",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 预处理图片  2分"
+    },
+    {
+      "cell": 0,
+      "line": 48,
+      "blank": 0,
+      "skeleton_line": "output = _________________([output_name], {input_name: processed_image})[0]",
+      "expected": "session.run",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 进行图片识别  2分"
+    },
+    {
+      "cell": 0,
+      "line": 52,
+      "blank": 0,
+      "skeleton_line": "accuracy = _________________(output, axis=-1)",
+      "expected": "scipy.special.softmax",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 应用 softmax 函数获取识别分类后的准确率  2分"
+    },
+    {
+      "cell": 0,
+      "line": 56,
+      "blank": 0,
+      "skeleton_line": "predicted_idx =  __________",
+      "expected": "np.argmax(accuracy[0])",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 60,
+      "blank": 0,
+      "skeleton_line": "prob_percentage =  __________",
+      "expected": "accuracy[0, predicted_idx] * 100",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 64,
+      "blank": 0,
+      "skeleton_line": "predicted_label = __________",
+      "expected": "labels[predicted_idx]",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}

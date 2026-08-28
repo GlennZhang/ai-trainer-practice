@@ -1,0 +1,248 @@
+{
+  "qid": "2.2.4",
+  "total_blanks": 24,
+  "matched_blanks": 24,
+  "score_hint_total": 0.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 8,
+      "blank": 0,
+      "skeleton_line": "data = __________",
+      "expected": "pd.read_excel('大学生低碳生活行为的影响因素数据集.xlsx')",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 11,
+      "blank": 0,
+      "skeleton_line": "print(__________)",
+      "expected": "data.head()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 14,
+      "blank": 0,
+      "skeleton_line": "data_cleaned = __________(__________=['序号', '所用时间'])  # 删除不必要的列",
+      "expected": "data.drop",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 14,
+      "blank": 1,
+      "skeleton_line": "data_cleaned = __________(__________=['序号', '所用时间'])  # 删除不必要的列",
+      "expected": "columns",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 21,
+      "blank": 0,
+      "skeleton_line": "X = __________(__________=__________)",
+      "expected": "data_cleaned.drop",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 21,
+      "blank": 1,
+      "skeleton_line": "X = __________(__________=__________)",
+      "expected": "columns",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 21,
+      "blank": 2,
+      "skeleton_line": "X = __________(__________=__________)",
+      "expected": "[target]",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 22,
+      "blank": 0,
+      "skeleton_line": "y = __________",
+      "expected": "data_cleaned[target]",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 25,
+      "blank": 0,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "train_test_split",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 25,
+      "blank": 1,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "X, y, test_size=0.2",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 28,
+      "blank": 0,
+      "skeleton_line": "model = __________",
+      "expected": "LinearRegression()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 30,
+      "blank": 0,
+      "skeleton_line": "__________",
+      "expected": "model.fit(X_train, y_train)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 34,
+      "blank": 0,
+      "skeleton_line": "joblib.__________",
+      "expected": "dump(model, model_filename)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 37,
+      "blank": 0,
+      "skeleton_line": "y_pred = __________",
+      "expected": "model.predict(X_test)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 42,
+      "blank": 0,
+      "skeleton_line": "__________(__________, index=False, sep='\\t')  # 使用制表符分隔值保存到文本文件",
+      "expected": "results.to_csv",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 42,
+      "blank": 1,
+      "skeleton_line": "__________(__________, index=False, sep='\\t')  # 使用制表符分隔值保存到文本文件",
+      "expected": "results_filename",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 47,
+      "blank": 0,
+      "skeleton_line": "    f.write(f'均方误差: {__________}\\n')",
+      "expected": "mean_squared_error(y_test, y_pred)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 48,
+      "blank": 0,
+      "skeleton_line": "    f.write(f'决定系数: {__________}\\n')",
+      "expected": "r2_score(y_test, y_pred)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 52,
+      "blank": 0,
+      "skeleton_line": "xgb_model = __________(__________, subsample=0.8, colsample_bytree=0.8)",
+      "expected": "XGBRegressor",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 52,
+      "blank": 1,
+      "skeleton_line": "xgb_model = __________(__________, subsample=0.8, colsample_bytree=0.8)",
+      "expected": "n_estimators=1000, learning_rate=0.05, max_depth=5",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 54,
+      "blank": 0,
+      "skeleton_line": "__________",
+      "expected": "xgb_model.fit(X_train, y_train)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 57,
+      "blank": 0,
+      "skeleton_line": "y_pred_xg = __________",
+      "expected": "xgb_model.predict(X_test)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 67,
+      "blank": 0,
+      "skeleton_line": "    f.write(f'均方误差: {__________}\\n')",
+      "expected": "mean_squared_error(y_test, y_pred_xg)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 68,
+      "blank": 0,
+      "skeleton_line": "    f.write(f'决定系数: {__________}\\n')",
+      "expected": "r2_score(y_test, y_pred_xg)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}

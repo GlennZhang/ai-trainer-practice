@@ -1,0 +1,162 @@
+{
+ "1.1.1": {
+  "earned": 25.0,
+  "total": 25.0,
+  "match": true,
+  "wrong": 0,
+  "err": false,
+  "referr": false
+ },
+ "1.1.2": {
+  "earned": 25.0,
+  "total": 25.0,
+  "match": true,
+  "wrong": 0,
+  "err": true,
+  "referr": true
+ },
+ "1.1.3": {
+  "earned": 25.0,
+  "total": 25.0,
+  "match": false,
+  "wrong": 0,
+  "err": true,
+  "referr": false
+ },
+ "1.1.4": {
+  "earned": 25.0,
+  "total": 25.0,
+  "match": false,
+  "wrong": 0,
+  "err": true,
+  "referr": false
+ },
+ "1.1.5": {
+  "earned": 25.0,
+  "total": 25.0,
+  "match": true,
+  "wrong": 0,
+  "err": false,
+  "referr": false
+ },
+ "2.1.1": {
+  "earned": 15.0,
+  "total": 15.0,
+  "match": false,
+  "wrong": 0,
+  "err": true,
+  "referr": true
+ },
+ "2.1.2": {
+  "earned": 15.0,
+  "total": 15.0,
+  "match": true,
+  "wrong": 0,
+  "err": false,
+  "referr": false
+ },
+ "2.1.3": {
+  "earned": 15.0,
+  "total": 15.0,
+  "match": false,
+  "wrong": 0,
+  "err": false,
+  "referr": false
+ },
+ "2.1.4": {
+  "earned": 15.0,
+  "total": 15.0,
+  "match": false,
+  "wrong": 0,
+  "err": false,
+  "referr": false
+ },
+ "2.1.5": {
+  "earned": 15.0,
+  "total": 15.0,
+  "match": true,
+  "wrong": 0,
+  "err": true,
+  "referr": true
+ },
+ "2.2.1": {
+  "earned": 20.0,
+  "total": 20.0,
+  "match": true,
+  "wrong": 0,
+  "err": false,
+  "referr": false
+ },
+ "2.2.2": {
+  "earned": 19.9,
+  "total": 20.0,
+  "match": true,
+  "wrong": 0,
+  "err": false,
+  "referr": false
+ },
+ "2.2.3": {
+  "earned": 20.0,
+  "total": 20.0,
+  "match": true,
+  "wrong": 0,
+  "err": true,
+  "referr": true
+ },
+ "2.2.4": {
+  "earned": 19.1,
+  "total": 20.0,
+  "match": false,
+  "wrong": 1,
+  "err": true,
+  "referr": false
+ },
+ "2.2.5": {
+  "earned": 20.0,
+  "total": 20.0,
+  "match": true,
+  "wrong": 0,
+  "err": false,
+  "referr": false
+ },
+ "3.2.1": {
+  "earned": 20.0,
+  "total": 20.0,
+  "match": true,
+  "wrong": 0,
+  "err": false,
+  "referr": false
+ },
+ "3.2.2": {
+  "earned": 20.0,
+  "total": 20.0,
+  "match": true,
+  "wrong": 0,
+  "err": false,
+  "referr": false
+ },
+ "3.2.3": {
+  "earned": 20.0,
+  "total": 20.0,
+  "match": false,
+  "wrong": 0,
+  "err": true,
+  "referr": true
+ },
+ "3.2.4": {
+  "earned": 20.0,
+  "total": 20.0,
+  "match": true,
+  "wrong": 0,
+  "err": false,
+  "referr": false
+ },
+ "3.2.5": {
+  "earned": 20.0,
+  "total": 20.0,
+  "match": false,
+  "wrong": 0,
+  "err": false,
+  "referr": true
+ }
+}

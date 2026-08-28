@@ -1,0 +1,78 @@
+{
+  "qid": "3.2.3",
+  "total_blanks": 7,
+  "matched_blanks": 7,
+  "score_hint_total": 18.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 20,
+      "blank": 0,
+      "skeleton_line": "emotion_table = {____________}",
+      "expected": "'neutral':0, 'happiness':1, 'surprise':2, 'sadness':3, 'anger':4,",
+      "low_confidence": false,
+      "score": 3.0,
+      "section": "# 定义情感类别与数字标签的映射表 3分"
+    },
+    {
+      "cell": 0,
+      "line": 24,
+      "blank": 0,
+      "skeleton_line": "ort_session = ____________    # 使用onnxruntime创建一个会话，用于加载并运行模型",
+      "expected": "ort.InferenceSession('emotion-ferplus.onnx')",
+      "low_confidence": false,
+      "score": 3.0,
+      "section": "# 加载模型 3分"
+    },
+    {
+      "cell": 0,
+      "line": 28,
+      "blank": 0,
+      "skeleton_line": "input_data = ____________",
+      "expected": "preprocess('img_test.png')",
+      "low_confidence": false,
+      "score": 3.0,
+      "section": "# 加载本地图片并进行预处理 3分"
+    },
+    {
+      "cell": 0,
+      "line": 36,
+      "blank": 0,
+      "skeleton_line": "ort_outs = ____________(None, ____________)",
+      "expected": "ort_session.run",
+      "low_confidence": false,
+      "score": 1.5,
+      "section": "# 运行模型，进行预测 3分"
+    },
+    {
+      "cell": 0,
+      "line": 36,
+      "blank": 1,
+      "skeleton_line": "ort_outs = ____________(None, ____________)",
+      "expected": "ort_inputs",
+      "low_confidence": false,
+      "score": 1.5,
+      "section": "# 运行模型，进行预测 3分"
+    },
+    {
+      "cell": 0,
+      "line": 40,
+      "blank": 0,
+      "skeleton_line": "predicted_label = ____________(ort_outs[0])",
+      "expected": "np.argmax",
+      "low_confidence": false,
+      "score": 3.0,
+      "section": "# 解码模型输出，找到预测概率最高的情感类别 3分"
+    },
+    {
+      "cell": 0,
+      "line": 44,
+      "blank": 0,
+      "skeleton_line": "predicted_emotion = ____________[predicted_label]",
+      "expected": "list(emotion_table.keys())",
+      "low_confidence": false,
+      "score": 3.0,
+      "section": "# 根据预测的标签找到对应的情感名称 3分"
+    }
+  ]
+}

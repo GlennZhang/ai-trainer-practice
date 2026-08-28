@@ -1,0 +1,168 @@
+{
+  "qid": "2.1.1",
+  "total_blanks": 16,
+  "matched_blanks": 16,
+  "score_hint_total": 9.01,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 3,
+      "blank": 0,
+      "skeleton_line": "data = __________",
+      "expected": "pd.read_csv('auto-mpg.csv')",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 加载数据集并显示数据集的前五行 1分"
+    },
+    {
+      "cell": 0,
+      "line": 5,
+      "blank": 0,
+      "skeleton_line": "print(__________)",
+      "expected": "\"数据集的前五行:\"",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 12,
+      "blank": 0,
+      "skeleton_line": "print(__________.__________.__________)  ",
+      "expected": "data",
+      "low_confidence": false,
+      "score": 0.67,
+      "section": "# 检查缺失值并删除缺失值所在的行  2分"
+    },
+    {
+      "cell": 0,
+      "line": 12,
+      "blank": 1,
+      "skeleton_line": "print(__________.__________.__________)  ",
+      "expected": "isnull()",
+      "low_confidence": false,
+      "score": 0.67,
+      "section": "# 检查缺失值并删除缺失值所在的行  2分"
+    },
+    {
+      "cell": 0,
+      "line": 12,
+      "blank": 2,
+      "skeleton_line": "print(__________.__________.__________)  ",
+      "expected": "sum()",
+      "low_confidence": false,
+      "score": 0.67,
+      "section": "# 检查缺失值并删除缺失值所在的行  2分"
+    },
+    {
+      "cell": 0,
+      "line": 13,
+      "blank": 0,
+      "skeleton_line": "data = __________",
+      "expected": "data.dropna()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 16,
+      "blank": 0,
+      "skeleton_line": "data['horsepower'] = __________(data['horsepower'], errors='coerce')",
+      "expected": "pd.to_numeric",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 将 'horsepower' 列转换为数值类型，并（删除）处理转换中的异常值 1分"
+    },
+    {
+      "cell": 0,
+      "line": 17,
+      "blank": 0,
+      "skeleton_line": "data = __________",
+      "expected": "data.dropna(subset=['horsepower'])",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 30,
+      "blank": 0,
+      "skeleton_line": "data[numerical_features] = __________",
+      "expected": "scaler.fit_transform(data[numerical_features])",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 对数值型数据进行标准化处理 1分"
+    },
+    {
+      "cell": 0,
+      "line": 34,
+      "blank": 0,
+      "skeleton_line": "selected_features = __________",
+      "expected": "['cylinders','displacement','horsepower','weight','acceleration','modelyear','origin']",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 选择特征、自变量和目标变量 2分"
+    },
+    {
+      "cell": 0,
+      "line": 35,
+      "blank": 0,
+      "skeleton_line": "X = __________",
+      "expected": "data[selected_features]",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 36,
+      "blank": 0,
+      "skeleton_line": "y = __________",
+      "expected": "data['mpg']",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 39,
+      "blank": 0,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "train_test_split",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "# 划分数据集为训练集和测试集（训练集占8成） 1分"
+    },
+    {
+      "cell": 0,
+      "line": 39,
+      "blank": 1,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "X, y, test_size=0.2",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "# 划分数据集为训练集和测试集（训练集占8成） 1分"
+    },
+    {
+      "cell": 0,
+      "line": 47,
+      "blank": 0,
+      "skeleton_line": "__________('2.1.1_cleaned_data.csv', __________)",
+      "expected": "cleaned_data.to_csv",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "# 保存清洗和处理后的数据（不存储额外的索引号） 1分"
+    },
+    {
+      "cell": 0,
+      "line": 47,
+      "blank": 1,
+      "skeleton_line": "__________('2.1.1_cleaned_data.csv', __________)",
+      "expected": "index=False",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "# 保存清洗和处理后的数据（不存储额外的索引号） 1分"
+    }
+  ]
+}

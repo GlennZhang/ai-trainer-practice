@@ -1,0 +1,288 @@
+{
+  "qid": "1.1.5",
+  "total_blanks": 28,
+  "matched_blanks": 28,
+  "score_hint_total": 23.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 6,
+      "blank": 0,
+      "skeleton_line": "data = _____________",
+      "expected": "pd.read_csv('vehicle_traffic_data.csv')",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 从本地文件中读取数据  2分"
+    },
+    {
+      "cell": 0,
+      "line": 10,
+      "blank": 0,
+      "skeleton_line": "print(_____________)",
+      "expected": "\"数据采集完成，已加载到DataFrame中\"",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 打印数据的前5条记录 2分"
+    },
+    {
+      "cell": 1,
+      "line": 2,
+      "blank": 0,
+      "skeleton_line": "data = _____________",
+      "expected": "data.dropna()",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 处理缺失值（删除）  2分"
+    },
+    {
+      "cell": 1,
+      "line": 5,
+      "blank": 0,
+      "skeleton_line": "data_____________ = _____________(int)       #Age数据类型转换为int 1分",
+      "expected": "['Age']",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "data_____________ = _____________(int)       #Age数据类型转换为int 1分"
+    },
+    {
+      "cell": 1,
+      "line": 5,
+      "blank": 1,
+      "skeleton_line": "data_____________ = _____________(int)       #Age数据类型转换为int 1分",
+      "expected": "data['Age'].astype",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "data_____________ = _____________(int)       #Age数据类型转换为int 1分"
+    },
+    {
+      "cell": 1,
+      "line": 6,
+      "blank": 0,
+      "skeleton_line": "data_____________ = _____________(float)     #Speed数据类型转换为float 1分",
+      "expected": "['Speed']",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "data_____________ = _____________(float)     #Speed数据类型转换为float 1分"
+    },
+    {
+      "cell": 1,
+      "line": 6,
+      "blank": 1,
+      "skeleton_line": "data_____________ = _____________(float)     #Speed数据类型转换为float 1分",
+      "expected": "data['Speed'].astype",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "data_____________ = _____________(float)     #Speed数据类型转换为float 1分"
+    },
+    {
+      "cell": 1,
+      "line": 7,
+      "blank": 0,
+      "skeleton_line": "data_____________ = _____________(float)     #TravelDistance数据类型转换为float 1分",
+      "expected": "['TravelDistance']",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "data_____________ = _____________(float)     #TravelDistance数据类型转换为float 1分"
+    },
+    {
+      "cell": 1,
+      "line": 7,
+      "blank": 1,
+      "skeleton_line": "data_____________ = _____________(float)     #TravelDistance数据类型转换为float 1分",
+      "expected": "data['TravelDistance'].astype",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "data_____________ = _____________(float)     #TravelDistance数据类型转换为float 1分"
+    },
+    {
+      "cell": 1,
+      "line": 8,
+      "blank": 0,
+      "skeleton_line": "data_____________ = _____________(float)     #TravelTime数据类型转换为float 1分",
+      "expected": "['TravelTime']",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "data_____________ = _____________(float)     #TravelTime数据类型转换为float 1分"
+    },
+    {
+      "cell": 1,
+      "line": 8,
+      "blank": 1,
+      "skeleton_line": "data_____________ = _____________(float)     #TravelTime数据类型转换为float 1分",
+      "expected": "data['TravelTime'].astype",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "data_____________ = _____________(float)     #TravelTime数据类型转换为float 1分"
+    },
+    {
+      "cell": 1,
+      "line": 11,
+      "blank": 0,
+      "skeleton_line": "data = data[(_____________(18, 70))  & ",
+      "expected": "data['Age'].between",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 处理异常值  2分"
+    },
+    {
+      "cell": 1,
+      "line": 12,
+      "blank": 0,
+      "skeleton_line": "            (_____________(0, 200)) & ",
+      "expected": "data['Speed'].between",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 1,
+      "line": 13,
+      "blank": 0,
+      "skeleton_line": "            (_____________(1, 1000)) & ",
+      "expected": "data['TravelDistance'].between",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 1,
+      "line": 14,
+      "blank": 0,
+      "skeleton_line": "            (_____________(1, 1440))]",
+      "expected": "data['TravelTime'].between",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 1,
+      "line": 17,
+      "blank": 0,
+      "skeleton_line": "_____________('cleaned_vehicle_traffic_data.csv', index=False)",
+      "expected": "data.to_csv",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 保存清洗后的数据  1分"
+    },
+    {
+      "cell": 2,
+      "line": 2,
+      "blank": 0,
+      "skeleton_line": "unreasonable_data = data[~((_____________(18, 70)) & ",
+      "expected": "data['Age'].between",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 审核字段合理性 1分"
+    },
+    {
+      "cell": 2,
+      "line": 3,
+      "blank": 0,
+      "skeleton_line": "                           (_____________(0, 200)) & ",
+      "expected": "data['Speed'].between",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 2,
+      "line": 4,
+      "blank": 0,
+      "skeleton_line": "                           (_____________(1, 1000)) & ",
+      "expected": "data['TravelDistance'].between",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 2,
+      "line": 5,
+      "blank": 0,
+      "skeleton_line": "                           (_____________(1, 1440)))]",
+      "expected": "data['TravelTime'].between",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 2,
+      "line": 10,
+      "blank": 0,
+      "skeleton_line": "traffic_event_counts = _____________",
+      "expected": "data['TrafficEvent'].value_counts()",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 统计每种交通事件的发生次数  2分"
+    },
+    {
+      "cell": 2,
+      "line": 14,
+      "blank": 0,
+      "skeleton_line": "gender_stats = data._____________._____________",
+      "expected": "groupby('Gender')",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 统计不同性别的平均车速、行驶距离和行驶时间  2分"
+    },
+    {
+      "cell": 2,
+      "line": 14,
+      "blank": 1,
+      "skeleton_line": "gender_stats = data._____________._____________",
+      "expected": "agg({'Speed': 'mean', 'TravelDistance': 'mean', 'TravelTime': 'mean'})",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 统计不同性别的平均车速、行驶距离和行驶时间  2分"
+    },
+    {
+      "cell": 2,
+      "line": 20,
+      "blank": 0,
+      "skeleton_line": "data['AgeGroup'] = _____________(_____________,_____________,_____________, right=False)",
+      "expected": "pd.cut",
+      "low_confidence": false,
+      "score": 1.25,
+      "section": "# 统计不同年龄段的驾驶员数  5分"
+    },
+    {
+      "cell": 2,
+      "line": 20,
+      "blank": 1,
+      "skeleton_line": "data['AgeGroup'] = _____________(_____________,_____________,_____________, right=False)",
+      "expected": "data['Age']",
+      "low_confidence": false,
+      "score": 1.25,
+      "section": "# 统计不同年龄段的驾驶员数  5分"
+    },
+    {
+      "cell": 2,
+      "line": 20,
+      "blank": 2,
+      "skeleton_line": "data['AgeGroup'] = _____________(_____________,_____________,_____________, right=False)",
+      "expected": "bins=age_bins",
+      "low_confidence": false,
+      "score": 1.25,
+      "section": "# 统计不同年龄段的驾驶员数  5分"
+    },
+    {
+      "cell": 2,
+      "line": 20,
+      "blank": 3,
+      "skeleton_line": "data['AgeGroup'] = _____________(_____________,_____________,_____________, right=False)",
+      "expected": "labels=age_labels",
+      "low_confidence": false,
+      "score": 1.25,
+      "section": "# 统计不同年龄段的驾驶员数  5分"
+    },
+    {
+      "cell": 2,
+      "line": 21,
+      "blank": 0,
+      "skeleton_line": "age_group_counts = _____________",
+      "expected": "data['AgeGroup'].value_counts()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}

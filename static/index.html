@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人工智能训练师（三级）实操练习平台</title>
+<style>
+:root {
+  --blue: #1e5eb8; --blue-dark: #123f7a; --bg: #f0f4f9;
+  --card: #fff; --line: #d9e2ec; --green: #1a9c6b; --red: #d64545;
+  --font-mono: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: #22303e; }
+header {
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+  color: #fff; padding: 14px 24px; display: flex; align-items: center; gap: 16px;
+  position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+header h1 { font-size: 19px; font-weight: 600; }
+header .sub { font-size: 12px; opacity: .85; }
+#llm-badge { margin-left: auto; font-size: 12px; padding: 3px 10px; border-radius: 10px; background: rgba(255,255,255,.15); }
+.layout { display: flex; min-height: calc(100vh - 60px); }
+/* 侧栏（固定不随正文滚动） */
+#sidebar {
+  width: 265px; background: #fff; border-right: 1px solid var(--line);
+  overflow-y: auto; padding: 12px 0 60px;
+  position: sticky; top: 60px; height: calc(100vh - 60px);
+  flex-shrink: 0;
+}
+.chapter { padding: 8px 16px 2px; }
+.chapter h3 { font-size: 12px; color: #6b7c8f; font-weight: 600; margin-bottom: 4px; }
+.qitem {
+  display: flex; align-items: center; gap: 8px; padding: 7px 14px; cursor: pointer;
+  border-left: 3px solid transparent; font-size: 13px;
+}
+.qitem:hover { background: #eef4fb; }
+.qitem.active { background: #e3eefb; border-left-color: var(--blue); font-weight: 600; }
+.qitem .qid { font-family: var(--font-mono); font-size: 12px; color: var(--blue); min-width: 42px; }
+.qitem .t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge { font-size: 10px; padding: 1px 6px; border-radius: 8px; flex-shrink: 0; }
+.badge.type { background: #e8edf3; color: #5a6b7d; }
+.badge.done { background: #d9f2e6; color: var(--green); }
+.badge.todo { background: #f0f0f0; color: #999; }
+/* 主区 */
+#main { flex: 1; padding: 20px 28px 80px; max-width: 1100px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+.card h2 { font-size: 16px; margin-bottom: 10px; color: var(--blue-dark); display: flex; align-items: center; gap: 8px; }
+.card h2 .tag { font-size: 11px; background: #e3eefb; color: var(--blue); padding: 2px 8px; border-radius: 8px; font-weight: 400; }
+.collapsible .head { cursor: pointer; user-select: none; }
+.collapsible .head::after { content: "▾"; float: right; color: #8aa0b8; }
+.collapsible.closed .head::after { content: "▸"; }
+.collapsible.closed .body { display: none; }
+/* markdown 渲染 */
+.md h1 { font-size: 17px; margin: 14px 0 8px; color: var(--blue-dark); }
+.md h2 { font-size: 15px; margin: 12px 0 6px; }
+.md h3 { font-size: 14px; margin: 10px 0 5px; }
+.md p { margin: 6px 0; font-size: 13.5px; line-height: 1.75; }
+.md li { margin: 3px 0 3px 22px; font-size: 13.5px; line-height: 1.7; }
+.md table { border-collapse: collapse; margin: 10px 0; width: 100%; font-size: 12.5px; }
+.md th, .md td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; line-height: 1.5; }
+.md th { background: #f3f7fb; }
+.md pre { background: #0f2233; color: #d8e6f3; border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; margin: 8px 0; }
+.md code { font-family: var(--font-mono); background: #eef2f6; padding: 1px 5px; border-radius: 3px; font-size: 12.5px; }
+.md pre code { background: none; padding: 0; }
+.md hr { border: none; border-top: 1px solid var(--line); margin: 12px 0; }
+.md a { color: var(--blue); }
+/* 素材 */
+.files { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.files a { font-size: 12px; color: var(--blue); background: #eef4fb; border: 1px solid #cfdef0; padding: 3px 10px; border-radius: 12px; text-decoration: none; }
+/* 编辑器 */
+.cellbox { margin-bottom: 14px; }
+.cellbox .label { font-size: 12px; color: #6b7c8f; margin-bottom: 4px; display: flex; justify-content: space-between; }
+.cellbox textarea {
+  width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 6px; font-family: var(--font-mono); font-size: 13px; line-height: 1.6;
+  background: #fbfcfe; color: #1d2b3a; resize: vertical; white-space: pre; tab-size: 4;
+}
+.cellbox textarea:focus { outline: 2px solid #bcd4f0; border-color: var(--blue); }
+.cellout {
+  margin-top: 6px; background: #101d2a; color: #cde3f5; font-family: var(--font-mono);
+  font-size: 12px; line-height: 1.55; border-radius: 6px; padding: 10px 12px;
+  white-space: pre-wrap; max-height: 340px; overflow-y: auto; display: none;
+}
+.cellout.err { color: #ffb3b3; }
+#text-answer { width: 100%; min-height: 320px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; line-height: 1.8; }
+/* 操作条 */
+.actions { display: flex; gap: 10px; margin: 4px 0 16px; flex-wrap: wrap; }
+button {
+  border: none; border-radius: 6px; padding: 8px 20px; font-size: 13.5px; cursor: pointer;
+  background: #e8edf3; color: #33475d; transition: all .15s;
+}
+button:hover { filter: brightness(.96); }
+button.primary { background: var(--blue); color: #fff; }
+button.success { background: var(--green); color: #fff; }
+button.danger { background: #fbe9e9; color: var(--red); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.mini {
+  padding: 2px 10px; font-size: 11px; border-radius: 10px;
+  background: #eef4fb; color: var(--blue); border: 1px solid #cfdef0;
+}
+button.mini:hover { background: #e3eefb; }
+#status-msg { font-size: 13px; color: #6b7c8f; align-self: center; }
+/* 评分报告 */
+.score-banner { display: flex; align-items: center; gap: 18px; padding: 14px 20px; border-radius: 8px; margin-bottom: 14px; }
+.score-banner.good { background: linear-gradient(135deg, #12805a, #1a9c6b); color: #fff; }
+.score-banner.bad { background: linear-gradient(135deg, #9c3d3d, #d64545); color: #fff; }
+.score-banner .num { font-size: 30px; font-weight: 700; font-family: var(--font-mono); }
+.score-banner .info { font-size: 13px; line-height: 1.6; }
+ blanks-table, table.blanks { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.blanks th, table.blanks td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; line-height: 1.5; }
+table.blanks th { background: #f3f7fb; }
+table.blanks td.code { font-family: var(--font-mono); font-size: 12px; }
+.ok { color: var(--green); font-weight: 700; }
+.no { color: var(--red); font-weight: 700; }
+.section-row td { background: #f0f5fa; font-weight: 600; font-size: 12px; color: #45607e; }
+.hint { font-size: 12px; color: #8aa0b8; margin-top: 6px; }
+.kbd-hint { font-size: 12px; color: #8aa0b8; }
+/* 历史成绩 */
+.history { font-size: 12.5px; color: #5a6b7d; }
+#answer-panel, #text-result { display: none; }
+.empty { text-align: center; color: #8aa0b8; padding: 80px 0; }
+.empty h2 { font-size: 18px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>人工智能训练师（三级）实操练习平台</h1>
+  <span class="sub">代码题自动评分 · 文本题AI辅助评分</span>
+  <span id="llm-badge">AI: 检测中…</span>
+</header>
+<div class="layout">
+  <nav id="sidebar"></nav>
+  <main id="main">
+    <div class="empty">
+      <h2>👈 请从左侧选择题目开始练习</h2>
+      <p>共 40 题：代码填空题自动执行评分，设计/文本题支持 AI 大模型评分</p>
+    </div>
+  </main>
+</div>
+
+<script>
+const $ = sel => document.querySelector(sel);
+const state = { questions: [], current: null, detail: null, answerShown: false };
+
+/* ---------- 极简 Markdown 渲染 ---------- */
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function inlineMd(s) {
+  s = esc(s);
+  s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\[([^\]]*)\]\(([^)]*)\)/g, (m, t, h) => h.startsWith('#') ? t : `<a href="${h}" target="_blank">${t||h}</a>`);
+  return s;
+}
+function mdToHtml(md) {
+  if (!md) return '';
+  const lines = md.split('\n');
+  let html = [], i = 0;
+  while (i < lines.length) {
+    let line = lines[i];
+    if (line.startsWith('```')) { // 代码块
+      let buf = []; i++;
+      while (i < lines.length && !lines[i].startsWith('```')) { buf.push(lines[i]); i++; }
+      i++;
+      html.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`);
+    } else if (/^\|.*\|/.test(line) && i+1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i+1].trim())) { // 表格
+      let rows = [];
+      const parseRow = l => l.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c => c.trim());
+      const head = parseRow(line); i += 2;
+      while (i < lines.length && /^\|.*\|/.test(lines[i])) { rows.push(parseRow(lines[i])); i++; }
+      html.push('<table><thead><tr>' + head.map(h => `<th>${inlineMd(h)}</th>`).join('') + '</tr></thead><tbody>'
+        + rows.map(r => '<tr>' + r.map(c => `<td>${inlineMd(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table>');
+    } else if (/^#{1,4}\s/.test(line)) {
+      const lvl = line.match(/^#+/)[0].length;
+      html.push(`<h${Math.min(lvl+1,4)}>${inlineMd(line.replace(/^#+\s*/, ''))}</h${Math.min(lvl+1,4)}>`);
+      i++;
+    } else if (/^\s*[-*]\s/.test(line)) {
+      let buf = [];
+      while (i < lines.length && /^\s*[-*]\s/.test(lines[i])) { buf.push(`<li>${inlineMd(lines[i].replace(/^\s*[-*]\s*/,''))}</li>`); i++; }
+      html.push(`<ul>${buf.join('')}</ul>`);
+    } else if (/^\s*\d+\.\s/.test(line)) {
+      let buf = [];
+      while (i < lines.length && /^\s*\d+\.\s/.test(lines[i])) { buf.push(`<li>${inlineMd(lines[i].replace(/^\s*\d+\.\s*/,''))}</li>`); i++; }
+      html.push(`<ol>${buf.join('')}</ol>`);
+    } else if (line.trim() === '---' || line.trim() === '***') { html.push('<hr>'); i++; }
+    else if (line.trim() === '') { i++; }
+    else { html.push(`<p>${inlineMd(line)}</p>`); i++; }
+  }
+  return html.join('\n');
+}
+
+/* ---------- 侧栏 ---------- */
+async function loadQuestions() {
+  state.questions = await (await fetch('/api/questions')).json();
+  const byChapter = {};
+  state.questions.forEach(q => { (byChapter[q.chapter_name] ||= []).push(q); });
+  const bar = $('#sidebar');
+  bar.innerHTML = '';
+  for (const [ch, qs] of Object.entries(byChapter)) {
+    const div = document.createElement('div');
+    div.className = 'chapter';
+    div.innerHTML = `<h3>${ch}</h3>` + qs.map(q => {
+      const b = q.last_score
+        ? `<span class="badge ${q.last_score.earned >= q.last_score.total*0.6 ? 'done' : 'todo'}">${q.last_score.earned}/${q.last_score.total}</span>`
+        : (q.saved ? '<span class="badge done">已保存</span>' : '');
+      const ty = q.type === 'code' ? '' : '<span class="badge type">文本</span>';
+      return `<div class="qitem" data-qid="${q.qid}"><span class="qid">${q.qid}</span><span class="t" title="${esc(q.title)}">${esc(q.title)}</span>${ty}${b}</div>`;
+    }).join('');
+    bar.appendChild(div);
+  }
+  bar.querySelectorAll('.qitem').forEach(el => el.onclick = () => openQuestion(el.dataset.qid));
+}
+
+/* ---------- 题目详情 ---------- */
+async function openQuestion(qid) {
+  document.querySelectorAll('.qitem').forEach(el => el.classList.toggle('active', el.dataset.qid === qid));
+  state.current = qid; state.answerShown = false;
+  const d = await (await fetch(`/api/questions/${qid}`)).json();
+  state.detail = d;
+  const isCode = d.type === 'code';
+  const files = d.files.length
+    ? `<div class="files">📁 ${d.files.map(f => `<a href="/api/material/${qid}/${encodeURIComponent(f)}" download>${esc(f)}</a>`).join('')}</div>` : '';
+  const hist = d.attempt.history.length
+    ? `<div class="history">📜 历史成绩: ${d.attempt.history.map(h => `${h.earned}/${h.total}`).join(' · ')}</div>` : '';
+
+  $('#main').innerHTML = `
+    <div class="card">
+      <h2><span style="font-family:var(--font-mono)">${qid}</span> ${esc(d.title)}
+        <span class="tag">${isCode ? '代码题 · 自动评分' : '文本题 · AI评分'}</span></h2>
+      ${files}${hist}
+    </div>
+    <div class="card collapsible">
+      <h2 class="head">📄 试题单</h2>
+      <div class="body md">${mdToHtml(d.question_md)}</div>
+    </div>
+    <div class="card collapsible closed">
+      <h2 class="head">📊 评分细则</h2>
+      <div class="body md">${mdToHtml(d.rubric_md)}</div>
+    </div>
+    <div class="actions">
+      ${isCode ? '<button class="primary" onclick="doGrade()">▶ 运行并评分</button>' : '<button class="primary" onclick="doTextGrade()">🤖 AI 评分</button>'}
+      <button class="success" onclick="doSave()">💾 保存</button>
+      <button class="danger" onclick="doReset()">↺ 重做</button>
+      <button onclick="toggleAnswer()">📖 查看参考答案</button>
+      ${isCode ? '<button onclick="openJupyter()">🚀 在 Jupyter 中打开</button><button onclick="importJupyter()">📥 从 Jupyter 导入</button>' : ''}
+      <span id="status-msg"></span>
+    </div>
+    <div class="card" id="answer-area"></div>
+    ${isCode ? `
+    <div class="card collapsible closed">
+      <h2 class="head">✍️ 文字作答区（${d.files.some(f => f.endsWith('.docx')) ? '本题要求提交答题卷（' + d.files.filter(f => f.endsWith('.docx')).join('、') + '）' : '可选'}）</h2>
+      <div class="body">
+        <textarea id="text-answer" style="width:100%;min-height:220px;padding:12px;border:1px solid var(--line);border-radius:6px;font-size:14px;line-height:1.8;" placeholder="例如：数据清洗和标注规范、流程设计说明等文字内容...">${esc(d.attempt.text_answer || '')}</textarea>
+        <div class="actions" style="margin-top:10px">
+          <button class="primary" onclick="doTextGrade(true)">🤖 AI 评分文字部分</button>
+          <span class="hint" id="llm-hint"></span>
+        </div>
+      </div>
+    </div>` : ''}
+    <div class="card" id="report-area" style="display:none"></div>
+    <div class="card" id="answer-panel"><h2>📖 参考答案与解析</h2><div id="answer-body"></div></div>
+    <div class="card" id="text-result"></div>
+  `;
+  document.querySelectorAll('.collapsible .head').forEach(h => h.onclick = () => h.parentElement.classList.toggle('closed'));
+
+  if (isCode) {
+    $('#answer-area').innerHTML = d.cells.map((src, i) => `
+      <div class="cellbox">
+        <div class="label"><span>In [${i+1}]</span><span>
+          <button class="mini" onclick="runCell(${i})" id="runbtn-${i}" title="从头执行到本格并显示输出">▶ 运行</button>
+          <span class="kbd-hint">Tab 缩进</span></span></div>
+        <textarea id="cell-${i}" spellcheck="false">${esc(src)}</textarea>
+        <div class="cellout" id="out-${i}"></div>
+      </div>`).join('') + '<div class="hint">提示：将代码中的 _____ 空位替换为正确代码后，点击「▶ 运行并评分」。每格可单独「▶ 运行」（会从头执行到该格，保持前面变量可用）。</div>';
+    d.cells.forEach((_, i) => {
+      const ta = $(`#cell-${i}`);
+      ta.addEventListener('keydown', e => {
+        if (e.key === 'Tab') { e.preventDefault();
+          const s = ta.selectionStart;
+          ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(ta.selectionEnd);
+          ta.selectionStart = ta.selectionEnd = s + 4; }
+      });
+      ta.style.height = 'auto';
+      ta.style.height = Math.min(ta.scrollHeight + 20, 600) + 'px';
+      ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 20, 600) + 'px'; };
+    });
+  } else {
+    $('#answer-area').innerHTML = `
+      <textarea id="text-answer" placeholder="在此输入你的答案（设计流程 / 分析报告 / 培训大纲等）...">${esc(d.attempt.text_answer || '')}</textarea>
+      <div class="hint" id="llm-hint"></div>`;
+    refreshLlmHint();
+  }
+  if (d.attempt.text_result) renderTextResult(d.attempt.text_result);
+  window.scrollTo(0, 0);
+}
+
+function getCells() {
+  return state.detail.cells.map((_, i) => $(`#cell-${i}`).value);
+}
+
+async function doSave() {
+  const d = state.detail;
+  const body = d.type === 'code' ? { cells: getCells() } : { text_answer: $(`#text-answer`).value };
+  if (d.type === 'code') {
+    const ta = $(`#text-answer`);
+    if (ta) body.text_answer = ta.value;  // 代码题附带文字作答
+  }
+  const r = await (await fetch(`/api/questions/${d.qid}/save`, {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+  })).json();
+  $(`#status-msg`).textContent = `已保存 ${r.saved_at}`;
+  loadQuestions();
+}
+
+async function doGrade() {
+  const qid = state.current;
+  const btn = event.target; btn.disabled = true; btn.textContent = '⏳ 执行中…';
+  $(`#status-msg`).textContent = '正在执行代码并评分，请稍候…';
+  try {
+    const r = await (await fetch(`/api/questions/${qid}/grade`, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ cells: getCells() })
+    })).json();
+    if (r.detail) { alert(r.detail); return; }
+    renderReport(r);
+    loadQuestions();
+  } catch (e) { alert('评分失败: ' + e); }
+  finally { btn.disabled = false; btn.textContent = '▶ 运行并评分'; $(`#status-msg`).textContent = ''; }
+}
+
+async function runCell(i) {
+  const btn = $(`#runbtn-${i}`);
+  btn.disabled = true; btn.textContent = '⏳';
+  try {
+    const r = await (await fetch(`/api/questions/${state.current}/run-cell`, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ cells: getCells(), upto: i })
+    })).json();
+    if (r.detail) { alert(r.detail); return; }
+    // 清空所有输出区，将执行结果集中显示在所点单元格下方
+    document.querySelectorAll('.cellout').forEach(el => { el.style.display = 'none'; el.textContent = ''; });
+    const out = $(`#out-${i}`);
+    const parts = (r.cell_reports || []).map((c, j) => {
+      let t = '';
+      if (c.stdout) t += c.stdout;
+      if (c.has_image) t += (t ? '\n' : '') + '[图像输出]';
+      if (c.error) t += (t ? '\n' : '') + `❌ ${c.error}`;
+      return t ? `── In [${j+1}] ──\n${t}` : '';
+    }).filter(Boolean);
+    const hasErr = (r.cell_reports || []).some(c => c.error);
+    if (parts.length) {
+      out.style.display = 'block';
+      out.classList.toggle('err', hasErr);
+      out.textContent = parts.join('\n');
+      out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  } catch (e) { alert('运行失败: ' + e); }
+  finally { btn.disabled = false; btn.textContent = '▶ 运行'; }
+}
+
+function renderReport(r) {
+  const area = $('#report-area'); area.style.display = 'block';
+  const good = r.earned >= r.total * 0.6;
+  // 单元格输出
+  (r.cell_reports || []).forEach((c, i) => {
+    const out = $(`#out-${i}`);
+    if (!out) return;
+    const text = (c.stdout || '') + (c.error ? `\n❌ ${c.error}` : '') + (c.has_image ? '\n[图像输出]' : '');
+    if (text.trim()) { out.style.display = 'block'; out.textContent = text; out.classList.toggle('err', !!c.error); }
+  });
+  // 逐空表（按 section 分组）
+  const groups = [];
+  r.blank_results.forEach(b => {
+    const last = groups[groups.length - 1];
+    if (last && last.section === b.section && last.cell === b.cell) last.items.push(b);
+    else groups.push({ section: b.section, cell: b.cell, items: [b] });
+  });
+  const rows = [];
+  let lastKey = null;
+  r.blank_results.forEach(b => {
+    const key = b.section + '|' + (b.cell + ':' + (Math.floor(b.line / 6)));
+    if (b.section && key !== lastKey) { rows.push(`<tr class="section-row"><td colspan="4">${esc(b.section)}</td></tr>`); lastKey = key; }
+    const mark = b.correct ? '<span class="ok">✓</span>' : '<span class="no">✗</span>';
+    const stu = b.student_fill === null ? '<i style="color:#999">未识别</i>' : esc(b.student_fill || '(空)');
+    const exp = b.expected ? esc(b.expected) : '<i style="color:#999">—</i>';
+    rows.push(`<tr><td class="code">${esc(b.skeleton_line.trim()).replace(/_{4,}/g, m => `<u style="color:#888">${m}</u>`)}</td><td class="code">${stu}</td><td class="code">${exp}</td><td>${mark} ${b.score}</td></tr>`);
+  });
+  const files = Object.entries(r.files || {}).filter(([n]) => !n.startsWith('_ref'))
+    .map(([n, v]) => `<span class="${v.match ? 'ok' : 'no'}">${v.match ? '✓' : '✗'} ${esc(n)}</span>`).join(' &nbsp; ');
+  area.innerHTML = `
+    <div class="score-banner ${good ? 'good' : 'bad'}">
+      <div class="num">${r.earned}<span style="font-size:16px;opacity:.8"> / ${r.total}</span></div>
+      <div class="info">
+        <b>${r.earned === r.total ? '🎉 满分！' : (good ? '通过' : '未通过')}</b><br>
+        输出比对: ${r.stdout_match ? '<b style="color:#b8ffd9">✓ 与参考输出一致</b>' : '✗ 与参考输出不一致'}${r.exec_error ? '<br>执行错误: ' + esc(r.exec_error.slice(0, 150)) : ''}${r.ref_error ? '<br>⚠ 参考代码执行异常（评分以逐空比对为准）: ' + esc(r.ref_error.slice(0, 100)) : ''}
+        ${files ? '<br>文件产物: ' + files : ''}
+      </div>
+    </div>
+    <h2 style="font-size:14px;margin-bottom:8px">逐空评分明细</h2>
+    <table class="blanks">
+      <tr><th style="width:42%">题目代码（空位）</th><th style="width:24%">你的填写</th><th style="width:24%">参考答案</th><th>得分</th></tr>
+      ${rows.join('')}
+    </table>
+    <div class="hint">评分说明：空位按标准答案比对；「✓」也可能来自执行输出与参考一致（等价写法）。表格中 <u>下划线</u> 为需要填写的空位。</div>`;
+  area.scrollIntoView({ behavior: 'smooth' });
+}
+
+async function doReset() {
+  if (!confirm('确定要清空本题作答记录，重新开始吗？')) return;
+  await fetch(`/api/questions/${state.current}/reset`, { method: 'POST' });
+  openQuestion(state.current);
+  loadQuestions();
+}
+
+async function toggleAnswer() {
+  const panel = $('#answer-panel');
+  if (state.answerShown) { panel.style.display = 'none'; state.answerShown = false; return; }
+  if (!confirm('查看参考答案会影响练习效果，确定吗？')) return;
+  const r = await (await fetch(`/api/questions/${state.current}/answer`)).json();
+  if (r.detail) { alert(r.detail); return; }
+  const lines = r.lines.map(l => `
+    <tr><td class="code">${esc(l.skeleton_line.trim()).replace(/_{4,}/g, m => `<u style="color:#888">${m}</u>`)}</td>
+    <td class="code">${l.fills.map(f => f ? esc(f) : '<i>—</i>').join(' ｜ ')}</td></tr>`).join('');
+  $('#answer-body').innerHTML = `
+    <table class="blanks"><tr><th style="width:55%">题目代码</th><th>参考填充</th></tr>${lines}</table>
+    ${r.step_md ? '<h2 style="font-size:14px;margin:16px 0 8px">逐步解析</h2><div class="md">' + mdToHtml(r.step_md) + '</div>' : ''}
+    ${r.answer_sheet_md ? '<h2 style="font-size:14px;margin:16px 0 8px">参考答卷</h2><div class="md">' + mdToHtml(r.answer_sheet_md) + '</div>' : ''}`;
+  panel.style.display = 'block'; state.answerShown = true;
+}
+
+/* ---------- Jupyter 集成 ---------- */
+async function openJupyter() {
+  const r = await (await fetch(`/api/jupyter/${state.current}/stage`, { method: 'POST' })).json();
+  if (r.detail) { alert(r.detail); return; }
+  window.open(r.url, '_blank');
+  $(`#status-msg`).textContent = '已在 Jupyter 中打开（如打不开请先运行 ./start-jupyter.sh）。在 Jupyter 中保存后可「📥 从 Jupyter 导入」。';
+}
+
+async function importJupyter() {
+  const r = await (await fetch(`/api/questions/${state.current}/import-jupyter`, { method: 'POST' })).json();
+  if (r.detail) { alert(r.detail); return; }
+  state.detail.cells = r.cells;
+  r.cells.forEach((src, i) => { const ta = $(`#cell-${i}`); if (ta) ta.value = src; });
+  $(`#status-msg`).textContent = '已从 Jupyter 导入，可直接「▶ 运行并评分」。';
+}
+
+/* ---------- 文本题 AI 评分 ---------- */
+async function refreshLlmHint() {
+  const s = await (await fetch('/api/llm-status')).json();
+  const badge = $('#llm-badge');
+  badge.textContent = s.configured ? `AI: 已就绪 (${s.model || 'default'})` : 'AI: 未配置';
+  const hint = $('#llm-hint');
+  if (hint) hint.textContent = s.configured
+    ? '点击「🤖 AI 评分」，大模型将对照评分细则与参考答卷给出分数和评语。'
+    : '⚠ 未配置大模型接口：启动服务前设置环境变量 LLM_API_KEY（可选 LLM_BASE_URL、LLM_MODEL）。配置后可使用 AI 评分。';
+}
+
+async function doTextGrade(fromCodeTab) {
+  const qid = state.current, answer = $(`#text-answer`).value.trim();
+  if (!answer) { alert('请先输入文字答案'); return; }
+  const btn = event.target; btn.disabled = true; btn.textContent = '⏳ AI 评分中…';
+  try {
+    const r = await (await fetch(`/api/questions/${qid}/grade-text`, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ answer })
+    })).json();
+    if (r.detail) { alert(r.detail); return; }
+    renderTextResult(r);
+    loadQuestions();
+  } finally { btn.disabled = false; btn.textContent = '🤖 AI 评分'; }
+}
+
+function renderTextResult(r) {
+  const area = $('#text-result'); area.style.display = 'block';
+  const items = (r.items || []).map(i => `
+    <tr><td>${esc(i.item)}</td><td>${i.score} / ${i.full}</td><td>${esc(i.comment || '')}</td></tr>`).join('');
+  area.innerHTML = `
+    <h2>🤖 AI 评分结果 <span class="tag">${esc(r.model || '')}</span></h2>
+    <div class="score-banner ${(r.earned||0) >= (r.total||1)*0.6 ? 'good' : 'bad'}">
+      <div class="num">${r.earned ?? '-'}<span style="font-size:16px;opacity:.8"> / ${r.total ?? '-'}</span></div>
+      <div class="info"><b>总体评语</b><br>${esc(r.overall_comment || '')}</div>
+    </div>
+    ${items ? `<table class="blanks"><tr><th style="width:30%">评分项</th><th>得分</th><th>评语</th></tr>${items}</table>` : ''}
+    <div class="hint">AI 评分仅供参考，请对照评分细则自行复核。</div>`;
+}
+
+/* ---------- 启动 ---------- */
+loadQuestions();
+refreshLlmHint();
+</script>
+</body>
+</html>

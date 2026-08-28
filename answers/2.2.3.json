@@ -1,0 +1,238 @@
+{
+  "qid": "2.2.3",
+  "total_blanks": 23,
+  "matched_blanks": 23,
+  "score_hint_total": 0.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 8,
+      "blank": 0,
+      "skeleton_line": "df = __________",
+      "expected": "pd.read_csv('fitness analysis.csv')",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 11,
+      "blank": 0,
+      "skeleton_line": "print(__________)",
+      "expected": "df.head()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 21,
+      "blank": 0,
+      "skeleton_line": "X = __________(X)  # 将分类变量转为数值变量",
+      "expected": "pd.get_dummies",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 24,
+      "blank": 0,
+      "skeleton_line": "y = __________(lambda x: int(x.split(' ')[0]))  # 假设年龄段为整数",
+      "expected": "df['Your age'].apply",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 27,
+      "blank": 0,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "train_test_split",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 27,
+      "blank": 1,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "X, y, test_size=0.2",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 30,
+      "blank": 0,
+      "skeleton_line": "rf_model = __________(__________, random_state=42)",
+      "expected": "RandomForestRegressor",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 30,
+      "blank": 1,
+      "skeleton_line": "rf_model = __________(__________, random_state=42)",
+      "expected": "n_estimators=100",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 32,
+      "blank": 0,
+      "skeleton_line": "__________",
+      "expected": "rf_model.fit(X_train, y_train)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 36,
+      "blank": 0,
+      "skeleton_line": "    pickle.__________",
+      "expected": "dump(rf_model, model_file)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 39,
+      "blank": 0,
+      "skeleton_line": "y_pred = __________",
+      "expected": "rf_model.predict(X_test)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 44,
+      "blank": 0,
+      "skeleton_line": "train_score = __________   #训练集分数",
+      "expected": "rf_model.score(X_train, y_train)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 45,
+      "blank": 0,
+      "skeleton_line": "test_score = __________    #测试集分数",
+      "expected": "rf_model.score(X_test, y_test)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 46,
+      "blank": 0,
+      "skeleton_line": "mse = __________  #均方误差",
+      "expected": "mean_squared_error(y_test, y_pred)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 47,
+      "blank": 0,
+      "skeleton_line": "r2 = __________  #决定系数",
+      "expected": "r2_score(y_test, y_pred)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 56,
+      "blank": 0,
+      "skeleton_line": "xgb_model = __________(__________, random_state=42)",
+      "expected": "xgb.XGBRegressor",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 56,
+      "blank": 1,
+      "skeleton_line": "xgb_model = __________(__________, random_state=42)",
+      "expected": "n_estimators=100",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 58,
+      "blank": 0,
+      "skeleton_line": "__________",
+      "expected": "xgb_model.fit(X_train, y_train)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 60,
+      "blank": 0,
+      "skeleton_line": "y_pred_xgb = __________",
+      "expected": "xgb_model.predict(X_test)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 66,
+      "blank": 0,
+      "skeleton_line": "    xgb_report_file.write(f'XGBoost训练集得分: {__________}\\n')",
+      "expected": "xgb_model.score(X_train, y_train)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 67,
+      "blank": 0,
+      "skeleton_line": "    xgb_report_file.write(f'XGBoost测试集得分: {__________}\\n')",
+      "expected": "xgb_model.score(X_test, y_test)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 68,
+      "blank": 0,
+      "skeleton_line": "    xgb_report_file.write(f'XGBoost均方误差(MSE): {__________}\\n')",
+      "expected": "mean_squared_error(y_test, y_pred_xgb)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 69,
+      "blank": 0,
+      "skeleton_line": "    xgb_report_file.write(f'XGBoost决定系数(R^2): {__________)}\\n')",
+      "expected": "r2_score(y_test, y_pred_xgb",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}

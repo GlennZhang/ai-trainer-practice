@@ -1,0 +1,138 @@
+{
+  "qid": "1.1.3",
+  "total_blanks": 13,
+  "matched_blanks": 13,
+  "score_hint_total": 12.0,
+  "blanks": [
+    {
+      "cell": 1,
+      "line": 1,
+      "blank": 0,
+      "skeleton_line": "missing_values = data._________       #数据缺失值统计 2分",
+      "expected": "isnull().sum()",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "missing_values = data._________       #数据缺失值统计 2分"
+    },
+    {
+      "cell": 1,
+      "line": 2,
+      "blank": 0,
+      "skeleton_line": "duplicate_values = data._________     #数据重复值统计 2分",
+      "expected": "duplicated().sum()",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "duplicate_values = data._________     #数据重复值统计 2分"
+    },
+    {
+      "cell": 2,
+      "line": 1,
+      "blank": 0,
+      "skeleton_line": "data['is_age_valid'] = _________._________(18, 70)              #Age数据的合理性审核 2分",
+      "expected": "data['Age']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data['is_age_valid'] = _________._________(18, 70)              #Age数据的合理性审核 2分"
+    },
+    {
+      "cell": 2,
+      "line": 1,
+      "blank": 1,
+      "skeleton_line": "data['is_age_valid'] = _________._________(18, 70)              #Age数据的合理性审核 2分",
+      "expected": "between",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data['is_age_valid'] = _________._________(18, 70)              #Age数据的合理性审核 2分"
+    },
+    {
+      "cell": 2,
+      "line": 2,
+      "blank": 0,
+      "skeleton_line": "data['is_income_valid'] = _________ > _________                 #Income数据的合理性审核 2分",
+      "expected": "data['Income']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data['is_income_valid'] = _________ > _________                 #Income数据的合理性审核 2分"
+    },
+    {
+      "cell": 2,
+      "line": 2,
+      "blank": 1,
+      "skeleton_line": "data['is_income_valid'] = _________ > _________                 #Income数据的合理性审核 2分",
+      "expected": "2000",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data['is_income_valid'] = _________ > _________                 #Income数据的合理性审核 2分"
+    },
+    {
+      "cell": 2,
+      "line": 3,
+      "blank": 0,
+      "skeleton_line": "data['is_loan_amount_valid'] = _________ < (_________ * 5)      #LoanAmount数据的合理性审核 2分",
+      "expected": "data['LoanAmount']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data['is_loan_amount_valid'] = _________ < (_________ * 5)      #LoanAmount数据的合理性审核 2分"
+    },
+    {
+      "cell": 2,
+      "line": 3,
+      "blank": 1,
+      "skeleton_line": "data['is_loan_amount_valid'] = _________ < (_________ * 5)      #LoanAmount数据的合理性审核 2分",
+      "expected": "data['Income']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data['is_loan_amount_valid'] = _________ < (_________ * 5)      #LoanAmount数据的合理性审核 2分"
+    },
+    {
+      "cell": 2,
+      "line": 4,
+      "blank": 0,
+      "skeleton_line": "data['is_credit_score_valid'] = _________._________(300, 850)   #CreditScore数据的合理性审核 2分",
+      "expected": "data['CreditScore']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data['is_credit_score_valid'] = _________._________(300, 850)   #CreditScore数据的合理性审核 2分"
+    },
+    {
+      "cell": 2,
+      "line": 4,
+      "blank": 1,
+      "skeleton_line": "data['is_credit_score_valid'] = _________._________(300, 850)   #CreditScore数据的合理性审核 2分",
+      "expected": "between",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data['is_credit_score_valid'] = _________._________(300, 850)   #CreditScore数据的合理性审核 2分"
+    },
+    {
+      "cell": 3,
+      "line": 8,
+      "blank": 0,
+      "skeleton_line": "_________._________(_________, index=False)",
+      "expected": "cleaned_data",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 3,
+      "line": 8,
+      "blank": 1,
+      "skeleton_line": "_________._________(_________, index=False)",
+      "expected": "to_csv",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 3,
+      "line": 8,
+      "blank": 2,
+      "skeleton_line": "_________._________(_________, index=False)",
+      "expected": "'cleaned_credit_data.csv'",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}

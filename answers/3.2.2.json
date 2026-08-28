@@ -1,0 +1,128 @@
+{
+  "qid": "3.2.2",
+  "total_blanks": 12,
+  "matched_blanks": 12,
+  "score_hint_total": 18.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 6,
+      "blank": 0,
+      "skeleton_line": "ort_session = __________________",
+      "expected": "onnxruntime.InferenceSession('mnist.onnx')",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 加载ONNX模型  2分"
+    },
+    {
+      "cell": 0,
+      "line": 10,
+      "blank": 0,
+      "skeleton_line": "image = __________________('L')  # 转为灰度图",
+      "expected": "Image.open('img_test.png').convert",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 加载图像 2分"
+    },
+    {
+      "cell": 0,
+      "line": 14,
+      "blank": 0,
+      "skeleton_line": "image = __________________((28, 28))  # 调整大小为MNIST模型的输入尺寸2分",
+      "expected": "image.resize",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "image = __________________((28, 28))  # 调整大小为MNIST模型的输入尺寸2分"
+    },
+    {
+      "cell": 0,
+      "line": 15,
+      "blank": 0,
+      "skeleton_line": "image_array = __________________(__________________, dtype=np.float32)  # 转为numpy数组2分",
+      "expected": "np.array",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "image_array = __________________(__________________, dtype=np.float32)  # 转为numpy数组2分"
+    },
+    {
+      "cell": 0,
+      "line": 15,
+      "blank": 1,
+      "skeleton_line": "image_array = __________________(__________________, dtype=np.float32)  # 转为numpy数组2分",
+      "expected": "image",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "image_array = __________________(__________________, dtype=np.float32)  # 转为numpy数组2分"
+    },
+    {
+      "cell": 0,
+      "line": 16,
+      "blank": 0,
+      "skeleton_line": "image_array = __________________(__________________, axis=0)  # 添加batch维度2分",
+      "expected": "np.expand_dims",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "image_array = __________________(__________________, axis=0)  # 添加batch维度2分"
+    },
+    {
+      "cell": 0,
+      "line": 16,
+      "blank": 1,
+      "skeleton_line": "image_array = __________________(__________________, axis=0)  # 添加batch维度2分",
+      "expected": "image_array",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "image_array = __________________(__________________, axis=0)  # 添加batch维度2分"
+    },
+    {
+      "cell": 0,
+      "line": 17,
+      "blank": 0,
+      "skeleton_line": "image_array = __________________(__________________, axis=0)  # 添加通道维度2分",
+      "expected": "np.expand_dims",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "image_array = __________________(__________________, axis=0)  # 添加通道维度2分"
+    },
+    {
+      "cell": 0,
+      "line": 17,
+      "blank": 1,
+      "skeleton_line": "image_array = __________________(__________________, axis=0)  # 添加通道维度2分",
+      "expected": "image_array",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "image_array = __________________(__________________, axis=0)  # 添加通道维度2分"
+    },
+    {
+      "cell": 0,
+      "line": 21,
+      "blank": 0,
+      "skeleton_line": "ort_inputs = {__________________()[0].name: image_array}",
+      "expected": "ort_session.get_inputs",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "#返回模型输入列表 2分"
+    },
+    {
+      "cell": 0,
+      "line": 23,
+      "blank": 0,
+      "skeleton_line": "ort_outs = __________________(None, ort_inputs)",
+      "expected": "ort_session.run",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 执行预测 2分"
+    },
+    {
+      "cell": 0,
+      "line": 27,
+      "blank": 0,
+      "skeleton_line": "predicted_class = __________________",
+      "expected": "np.argmax(ort_outs[0])",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 获取预测结果 2分"
+    }
+  ]
+}

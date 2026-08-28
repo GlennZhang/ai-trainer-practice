@@ -1,0 +1,248 @@
+{
+  "qid": "1.1.4",
+  "total_blanks": 24,
+  "matched_blanks": 24,
+  "score_hint_total": 25.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 6,
+      "blank": 0,
+      "skeleton_line": "data =  _______________________________",
+      "expected": "pandas.read_csv('user_behavior_data.csv')",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 从本地文件中读取数据  2分"
+    },
+    {
+      "cell": 0,
+      "line": 10,
+      "blank": 0,
+      "skeleton_line": "print(________________________________)",
+      "expected": "\"数据采集完成，已加载到DataFrame中\"",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 打印数据的前5条记录  2分"
+    },
+    {
+      "cell": 1,
+      "line": 2,
+      "blank": 0,
+      "skeleton_line": "data = ________________________________",
+      "expected": "data.dropna()",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 处理缺失值（删除）  2分"
+    },
+    {
+      "cell": 1,
+      "line": 5,
+      "blank": 0,
+      "skeleton_line": "data________________ = ________________(int)   # Age数据类型转换为int 2分",
+      "expected": "['Age']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data________________ = ________________(int)   # Age数据类型转换为int 2分"
+    },
+    {
+      "cell": 1,
+      "line": 5,
+      "blank": 1,
+      "skeleton_line": "data________________ = ________________(int)   # Age数据类型转换为int 2分",
+      "expected": "data['Age'].astype",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data________________ = ________________(int)   # Age数据类型转换为int 2分"
+    },
+    {
+      "cell": 1,
+      "line": 6,
+      "blank": 0,
+      "skeleton_line": "data________________ = ________________(float) # PurchaseAmount数据类型转换为float  2分",
+      "expected": "['PurchaseAmount']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data________________ = ________________(float) # PurchaseAmount数据类型转换为float  2分"
+    },
+    {
+      "cell": 1,
+      "line": 6,
+      "blank": 1,
+      "skeleton_line": "data________________ = ________________(float) # PurchaseAmount数据类型转换为float  2分",
+      "expected": "data['PurchaseAmount'].astype",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data________________ = ________________(float) # PurchaseAmount数据类型转换为float  2分"
+    },
+    {
+      "cell": 1,
+      "line": 7,
+      "blank": 0,
+      "skeleton_line": "data________________ = ________________(int)   # ReviewScore数据类型转换为int 2分",
+      "expected": "['ReviewScore']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data________________ = ________________(int)   # ReviewScore数据类型转换为int 2分"
+    },
+    {
+      "cell": 1,
+      "line": 7,
+      "blank": 1,
+      "skeleton_line": "data________________ = ________________(int)   # ReviewScore数据类型转换为int 2分",
+      "expected": "data['ReviewScore'].astype",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data________________ = ________________(int)   # ReviewScore数据类型转换为int 2分"
+    },
+    {
+      "cell": 1,
+      "line": 10,
+      "blank": 0,
+      "skeleton_line": "data = data[(________________.________________(18, 70)) & ",
+      "expected": "data['Age']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 处理异常值  2分"
+    },
+    {
+      "cell": 1,
+      "line": 10,
+      "blank": 1,
+      "skeleton_line": "data = data[(________________.________________(18, 70)) & ",
+      "expected": "between",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 处理异常值  2分"
+    },
+    {
+      "cell": 1,
+      "line": 12,
+      "blank": 0,
+      "skeleton_line": "            (________________.________________(1, 5))]",
+      "expected": "data['ReviewScore']",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 1,
+      "line": 12,
+      "blank": 1,
+      "skeleton_line": "            (________________.________________(1, 5))]",
+      "expected": "between",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 1,
+      "line": 15,
+      "blank": 0,
+      "skeleton_line": "data['PurchaseAmount'] = (data['PurchaseAmount'] - ________________) / ________________  # PurchaseAmount数据标准化 2分",
+      "expected": "data['PurchaseAmount'].mean()",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data['PurchaseAmount'] = (data['PurchaseAmount'] - ________________) / ________________  # PurchaseAmount数据标准化 2分"
+    },
+    {
+      "cell": 1,
+      "line": 15,
+      "blank": 1,
+      "skeleton_line": "data['PurchaseAmount'] = (data['PurchaseAmount'] - ________________) / ________________  # PurchaseAmount数据标准化 2分",
+      "expected": "data['PurchaseAmount'].std()",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data['PurchaseAmount'] = (data['PurchaseAmount'] - ________________) / ________________  # PurchaseAmount数据标准化 2分"
+    },
+    {
+      "cell": 1,
+      "line": 16,
+      "blank": 0,
+      "skeleton_line": "data['ReviewScore'] = (data['ReviewScore'] - ________________) / ________________        # ReviewScore数据标准化 2分",
+      "expected": "data['ReviewScore'].mean()",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data['ReviewScore'] = (data['ReviewScore'] - ________________) / ________________        # ReviewScore数据标准化 2分"
+    },
+    {
+      "cell": 1,
+      "line": 16,
+      "blank": 1,
+      "skeleton_line": "data['ReviewScore'] = (data['ReviewScore'] - ________________) / ________________        # ReviewScore数据标准化 2分",
+      "expected": "data['ReviewScore'].std()",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "data['ReviewScore'] = (data['ReviewScore'] - ________________) / ________________        # ReviewScore数据标准化 2分"
+    },
+    {
+      "cell": 1,
+      "line": 19,
+      "blank": 0,
+      "skeleton_line": "________________('cleaned_user_behavior_data.csv', index=False)",
+      "expected": "data.to_csv",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 保存清洗后的数据  1分"
+    },
+    {
+      "cell": 2,
+      "line": 2,
+      "blank": 0,
+      "skeleton_line": "purchase_category_counts = ________________.________________",
+      "expected": "data['PurchaseCategory']",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 统计每个购买类别的用户数 2分"
+    },
+    {
+      "cell": 2,
+      "line": 2,
+      "blank": 1,
+      "skeleton_line": "purchase_category_counts = ________________.________________",
+      "expected": "value_counts()",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 统计每个购买类别的用户数 2分"
+    },
+    {
+      "cell": 2,
+      "line": 6,
+      "blank": 0,
+      "skeleton_line": "gender_purchase_amount_mean = ________________(________________)['PurchaseAmount'].mean()",
+      "expected": "data.groupby",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 统计不同性别的平均购买金额 2分"
+    },
+    {
+      "cell": 2,
+      "line": 6,
+      "blank": 1,
+      "skeleton_line": "gender_purchase_amount_mean = ________________(________________)['PurchaseAmount'].mean()",
+      "expected": "'Gender'",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 统计不同性别的平均购买金额 2分"
+    },
+    {
+      "cell": 2,
+      "line": 12,
+      "blank": 0,
+      "skeleton_line": "data['AgeGroup'] = pandas.________________(________________, right=False)",
+      "expected": "cut",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 统计不同年龄段的用户数 2分"
+    },
+    {
+      "cell": 2,
+      "line": 12,
+      "blank": 1,
+      "skeleton_line": "data['AgeGroup'] = pandas.________________(________________, right=False)",
+      "expected": "data['Age'], bins=bins, labels=labels",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "# 统计不同年龄段的用户数 2分"
+    }
+  ]
+}

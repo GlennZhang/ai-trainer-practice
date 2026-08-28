@@ -1,0 +1,138 @@
+{
+  "qid": "2.2.1",
+  "total_blanks": 13,
+  "matched_blanks": 13,
+  "score_hint_total": 0.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 8,
+      "blank": 0,
+      "skeleton_line": "data = __________",
+      "expected": "pd.read_csv('finance数据集.csv')",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 11,
+      "blank": 0,
+      "skeleton_line": "print(__________)",
+      "expected": "data.head()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 18,
+      "blank": 0,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "train_test_split",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 18,
+      "blank": 1,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "X, y, test_size=0.2",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 21,
+      "blank": 0,
+      "skeleton_line": "model = __________",
+      "expected": "LogisticRegression(max_iter=1000)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 23,
+      "blank": 0,
+      "skeleton_line": "__________",
+      "expected": "model.fit(X_train, y_train)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 27,
+      "blank": 0,
+      "skeleton_line": "    pickle.__________",
+      "expected": "dump(model, file)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 30,
+      "blank": 0,
+      "skeleton_line": "y_pred = __________",
+      "expected": "model.predict(X_test)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 39,
+      "blank": 0,
+      "skeleton_line": "accuracy = __________",
+      "expected": "(y_test == y_pred).mean()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 44,
+      "blank": 0,
+      "skeleton_line": "X_resampled, y_resampled = __________",
+      "expected": "smote.fit_resample(X_train, y_train)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 47,
+      "blank": 0,
+      "skeleton_line": "__________",
+      "expected": "model.fit(X_resampled, y_resampled)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 49,
+      "blank": 0,
+      "skeleton_line": "y_pred_resampled = __________",
+      "expected": "model.predict(X_test)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 60,
+      "blank": 0,
+      "skeleton_line": "accuracy_resampled = __________",
+      "expected": "(y_test == y_pred_resampled).mean()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "qid": "2.1.3",
+  "total_blanks": 17,
+  "matched_blanks": 17,
+  "score_hint_total": 2.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 3,
+      "blank": 0,
+      "skeleton_line": "data = __________",
+      "expected": "pd.read_csv('finance数据集.csv')",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 6,
+      "blank": 0,
+      "skeleton_line": "__________",
+      "expected": "print(data.head())",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 27,
+      "blank": 0,
+      "skeleton_line": "Q1 = __________(0.25)",
+      "expected": "data[numeric_cols].quantile",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 28,
+      "blank": 0,
+      "skeleton_line": "Q3 = __________(0.75)",
+      "expected": "data[numeric_cols].quantile",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 29,
+      "blank": 0,
+      "skeleton_line": "IQR = __________",
+      "expected": "Q3 - Q1",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 32,
+      "blank": 0,
+      "skeleton_line": "data_cleaned = data[~((data[numeric_cols] < (Q1 - 1.5 * __________)) | (data[numeric_cols] > (Q3 + 1.5 * __________))).any(axis=1)]",
+      "expected": "IQR",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 32,
+      "blank": 1,
+      "skeleton_line": "data_cleaned = data[~((data[numeric_cols] < (Q1 - 1.5 * __________)) | (data[numeric_cols] > (Q3 + 1.5 * __________))).any(axis=1)]",
+      "expected": "IQR",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 35,
+      "blank": 0,
+      "skeleton_line": "duplicates = __________()",
+      "expected": "data_cleaned.duplicated",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 45,
+      "blank": 0,
+      "skeleton_line": "data_cleaned[numeric_cols] = __________",
+      "expected": "scaler.fit_transform(data_cleaned[numeric_cols])",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 48,
+      "blank": 0,
+      "skeleton_line": "target_variable = __________",
+      "expected": "'SeriousDlqin2yrs'",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 53,
+      "blank": 0,
+      "skeleton_line": "X = __________(columns=[__________])   #1分",
+      "expected": "data_cleaned.drop",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "X = __________(columns=[__________])   #1分"
+    },
+    {
+      "cell": 0,
+      "line": 53,
+      "blank": 1,
+      "skeleton_line": "X = __________(columns=[__________])   #1分",
+      "expected": "target_variable,'Unnamed: 0'",
+      "low_confidence": false,
+      "score": 0.5,
+      "section": "X = __________(columns=[__________])   #1分"
+    },
+    {
+      "cell": 0,
+      "line": 54,
+      "blank": 0,
+      "skeleton_line": "y = __________                         #1分",
+      "expected": "data_cleaned[target_variable]",
+      "low_confidence": false,
+      "score": 1.0,
+      "section": "y = __________                         #1分"
+    },
+    {
+      "cell": 0,
+      "line": 57,
+      "blank": 0,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "train_test_split",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 57,
+      "blank": 1,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "X, y, test_size=0.2",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 65,
+      "blank": 0,
+      "skeleton_line": "__________(__________, index=False)",
+      "expected": "data_cleaned.to_csv",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 65,
+      "blank": 1,
+      "skeleton_line": "__________(__________, index=False)",
+      "expected": "cleaned_file_path",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}

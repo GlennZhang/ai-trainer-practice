@@ -1,0 +1,168 @@
+{
+  "qid": "2.1.5",
+  "total_blanks": 16,
+  "matched_blanks": 16,
+  "score_hint_total": 0.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 3,
+      "blank": 0,
+      "skeleton_line": "data = __________",
+      "expected": "pd.read_csv('健康咨询客户数据集.csv')",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 6,
+      "blank": 0,
+      "skeleton_line": "print(__________)",
+      "expected": "data.info()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 9,
+      "blank": 0,
+      "skeleton_line": "print(__________)",
+      "expected": "data.isnull().sum()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 12,
+      "blank": 0,
+      "skeleton_line": "data_cleaned = __________",
+      "expected": "data.dropna()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 15,
+      "blank": 0,
+      "skeleton_line": "data_cleaned.loc[:, 'Your age'] = __________(__________, errors='coerce')",
+      "expected": "pd.to_numeric",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 15,
+      "blank": 1,
+      "skeleton_line": "data_cleaned.loc[:, 'Your age'] = __________(__________, errors='coerce')",
+      "expected": "data_cleaned['Your age']",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 18,
+      "blank": 0,
+      "skeleton_line": "data_cleaned.loc[:, 'Your age'] = data_cleaned['Your age'].__________",
+      "expected": "astype(int)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 24,
+      "blank": 0,
+      "skeleton_line": "data_cleaned = __________",
+      "expected": "data_cleaned.drop_duplicates()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 32,
+      "blank": 0,
+      "skeleton_line": "data_cleaned[__________] = __________",
+      "expected": "'How do you describe your current level of fitness ?'",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 32,
+      "blank": 1,
+      "skeleton_line": "data_cleaned[__________] = __________",
+      "expected": "label_encoder.fit_transform(data_cleaned['How do you describe your current level of fitness?'])",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 52,
+      "blank": 0,
+      "skeleton_line": "__________(autopct='%1.1f%%', startangle=90, colors=plt.cm.Paired.colors)",
+      "expected": "exercise_frequency_counts.plot.pie",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 65,
+      "blank": 0,
+      "skeleton_line": "train_data, test_data = __________(__________, random_state=42)",
+      "expected": "train_test_split",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 65,
+      "blank": 1,
+      "skeleton_line": "train_data, test_data = __________(__________, random_state=42)",
+      "expected": "data_filled, test_size=0.2",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 68,
+      "blank": 0,
+      "skeleton_line": "cleaned_file_path = '__________'",
+      "expected": "2.1.5_cleaned_data.csv",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 69,
+      "blank": 0,
+      "skeleton_line": "__________(__________, index=False)",
+      "expected": "data_filled.to_csv",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 69,
+      "blank": 1,
+      "skeleton_line": "__________(__________, index=False)",
+      "expected": "cleaned_file_path",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}

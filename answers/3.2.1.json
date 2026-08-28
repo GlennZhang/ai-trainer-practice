@@ -1,0 +1,78 @@
+{
+  "qid": "3.2.1",
+  "total_blanks": 7,
+  "matched_blanks": 7,
+  "score_hint_total": 13.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 22,
+      "blank": 0,
+      "skeleton_line": "session = _________________",
+      "expected": "ort.InferenceSession('resnet.onnx')",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 模型加载 2分"
+    },
+    {
+      "cell": 0,
+      "line": 37,
+      "blank": 0,
+      "skeleton_line": "image = _________________('RGB')",
+      "expected": "Image.open('img_test.jpg').convert",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 加载图片 2分"
+    },
+    {
+      "cell": 0,
+      "line": 41,
+      "blank": 0,
+      "skeleton_line": "processed_image = _________________",
+      "expected": "preprocess_image(image)",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 预处理图片 2分"
+    },
+    {
+      "cell": 0,
+      "line": 49,
+      "blank": 0,
+      "skeleton_line": "output = _________________([output_name], {input_name: processed_image})[0]",
+      "expected": "session.run",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 进行图片识别 2分"
+    },
+    {
+      "cell": 0,
+      "line": 53,
+      "blank": 0,
+      "skeleton_line": "probabilities = _________________(output, axis=-1)",
+      "expected": "scipy.special.softmax",
+      "low_confidence": false,
+      "score": 2.0,
+      "section": "# 应用 softmax 函数获取概率 2分"
+    },
+    {
+      "cell": 0,
+      "line": 57,
+      "blank": 0,
+      "skeleton_line": "top5_idx = _________________[-5:][::-1]",
+      "expected": "np.argsort(probabilities[0])",
+      "low_confidence": false,
+      "score": 3.0,
+      "section": "# 获取最高的5个概率和对应的类别索引 3分"
+    },
+    {
+      "cell": 0,
+      "line": 58,
+      "blank": 0,
+      "skeleton_line": "top5_prob = _________________",
+      "expected": "probabilities[0][top5_idx]",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}

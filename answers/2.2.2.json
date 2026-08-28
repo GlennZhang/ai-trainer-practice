@@ -1,0 +1,218 @@
+{
+  "qid": "2.2.2",
+  "total_blanks": 21,
+  "matched_blanks": 21,
+  "score_hint_total": 0.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 9,
+      "blank": 0,
+      "skeleton_line": "df = __________",
+      "expected": "pd.read_csv('auto-mpg.csv')",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 12,
+      "blank": 0,
+      "skeleton_line": "print(__________)",
+      "expected": "df.head()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 16,
+      "blank": 0,
+      "skeleton_line": "df['horsepower'] = __________(__________, errors='coerce')",
+      "expected": "pd.to_numeric",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 16,
+      "blank": 1,
+      "skeleton_line": "df['horsepower'] = __________(__________, errors='coerce')",
+      "expected": "df['horsepower']",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 18,
+      "blank": 0,
+      "skeleton_line": "df = __________",
+      "expected": "df.dropna()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 21,
+      "blank": 0,
+      "skeleton_line": "X = __________",
+      "expected": "df[['cylinders', 'displacement', 'horsepower', 'weight', 'acceleration', 'model year', 'origin']]",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 22,
+      "blank": 0,
+      "skeleton_line": "y = __________",
+      "expected": "df['mpg']",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 25,
+      "blank": 0,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "train_test_split",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 25,
+      "blank": 1,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "X, y, test_size=0.2",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 28,
+      "blank": 0,
+      "skeleton_line": "pipeline = __________([('scaler', __________),('linreg', __________)])",
+      "expected": "Pipeline",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 28,
+      "blank": 1,
+      "skeleton_line": "pipeline = __________([('scaler', __________),('linreg', __________)])",
+      "expected": "StandardScaler()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 28,
+      "blank": 2,
+      "skeleton_line": "pipeline = __________([('scaler', __________),('linreg', __________)])",
+      "expected": "LinearRegression()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 31,
+      "blank": 0,
+      "skeleton_line": "__________",
+      "expected": "pipeline.fit(X_train, y_train)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 35,
+      "blank": 0,
+      "skeleton_line": "    pickle.__________",
+      "expected": "dump(pipeline, model_file)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 38,
+      "blank": 0,
+      "skeleton_line": "y_pred = __________",
+      "expected": "pipeline.predict(X_test)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 40,
+      "blank": 0,
+      "skeleton_line": "__________('2.2.2_results.txt', index=False)",
+      "expected": "results_df.to_csv",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 48,
+      "blank": 0,
+      "skeleton_line": "rf_model = __________(__________, random_state=42)",
+      "expected": "RandomForestRegressor",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 48,
+      "blank": 1,
+      "skeleton_line": "rf_model = __________(__________, random_state=42)",
+      "expected": "n_estimators=100",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 50,
+      "blank": 0,
+      "skeleton_line": "__________",
+      "expected": "rf_model.fit(X_train, y_train)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 53,
+      "blank": 0,
+      "skeleton_line": "y_pred_rf = __________",
+      "expected": "rf_model.predict(X_test)",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 57,
+      "blank": 0,
+      "skeleton_line": "__________('2.2.2_results_rf.txt', index=False)",
+      "expected": "results_rf_df.to_csv",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}

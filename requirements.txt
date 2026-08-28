@@ -1,0 +1,49 @@
+# 通用版本（macOS 可安装）
+# 由原 Windows Anaconda 环境导出文件精简而来，仅保留数据科学/考试练习所需核心包
+# 适用: Python 3.9+ (macOS Intel & Apple Silicon)
+# 安装: pip install -r requirements.txt
+
+# ---- 数据处理 ----
+numpy>=1.23
+pandas>=1.5
+scipy>=1.9
+openpyxl>=3.0          # Excel 读写
+xlrd>=2.0              # 旧版 .xls 读取
+XlsxWriter>=3.0
+
+# ---- 可视化 ----
+matplotlib>=3.6
+seaborn>=0.12
+
+# ---- 机器学习 ----
+scikit-learn>=1.1
+xgboost>=1.7
+imbalanced-learn>=0.10
+statsmodels>=0.13
+joblib>=1.2
+
+# ---- ONNX 模型导出与推理 ----
+onnx>=1.13
+onnxruntime>=1.15
+skl2onnx>=1.3          # sklearn 转 onnx（考试常用）
+
+# ---- 深度学习（如不需要可注释掉以加快安装）----
+torch>=2.0
+torchvision>=0.15
+
+# ---- 图像处理 ----
+opencv-python>=4.7
+Pillow>=9.0
+
+# ---- NLP / 其他 ----
+nltk>=3.8
+
+# ---- Jupyter 环境 ----
+jupyter>=1.0
+notebook>=6.5
+ipykernel>=6.0
+ipywidgets>=8.0
+
+# ---- 工具 ----
+tqdm>=4.64
+requests>=2.28

@@ -1,0 +1,158 @@
+{
+  "qid": "2.1.2",
+  "total_blanks": 15,
+  "matched_blanks": 15,
+  "score_hint_total": 0.0,
+  "blanks": [
+    {
+      "cell": 0,
+      "line": 2,
+      "blank": 0,
+      "skeleton_line": "data = __________",
+      "expected": "pd.read_excel('大学生低碳生活行为的影响因素数据集.xlsx')",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 7,
+      "blank": 0,
+      "skeleton_line": "initial_row_count = __________   #处理前的数据行数",
+      "expected": "data.shape[0] # 获取原始数据行数",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 8,
+      "blank": 0,
+      "skeleton_line": "data = __________                #删除缺失值所在行",
+      "expected": "data.dropna() # 删除包含缺失值的行",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 9,
+      "blank": 0,
+      "skeleton_line": "final_row_count = __________     #处理后的数据行数",
+      "expected": "data.shape[0] # 获取处理后数据行数",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 13,
+      "blank": 0,
+      "skeleton_line": "data = __________",
+      "expected": "data.drop_duplicates()",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 18,
+      "blank": 0,
+      "skeleton_line": "data[numerical_features] = __________",
+      "expected": "scaler.fit_transform(data[numerical_features])",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 21,
+      "blank": 0,
+      "skeleton_line": "selected_features = [__________]",
+      "expected": "'1.您的性别○男性   ○女性', '2.您的年级○大一   ○大二   ○大三   ○大四', '3.您的生源地○农村   ○城镇（乡镇）   ○地县级城市  ○省会城市及直辖市', '4.您的月生活费○≦1,000元   ○1,001-2,000元   ○2,001-3,000元   ○≧3,001元', '5.您进行过绿色低碳的相关生活方式吗?', '6.您觉得“低碳”，与你的生活关系密切吗？', '7.低碳生活是否会成为未来的主流生活方式？', '8.您是否认为低碳生活会提高您的生活质量？'",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 22,
+      "blank": 0,
+      "skeleton_line": "X = __________",
+      "expected": "data[selected_features]",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 25,
+      "blank": 0,
+      "skeleton_line": "y = __________",
+      "expected": "data['低碳行为积极性']",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 29,
+      "blank": 0,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "train_test_split",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 29,
+      "blank": 1,
+      "skeleton_line": "X_train, X_test, y_train, y_test = __________(__________, random_state=42)",
+      "expected": "X, y, test_size=0.2",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 32,
+      "blank": 0,
+      "skeleton_line": "cleaned_data = __________(__________, axis=1)",
+      "expected": "pd.concat",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 32,
+      "blank": 1,
+      "skeleton_line": "cleaned_data = __________(__________, axis=1)",
+      "expected": "[X, y]",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 33,
+      "blank": 0,
+      "skeleton_line": "__________('2.1.2_cleaned_data.csv', __________)",
+      "expected": "cleaned_data.to_csv",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    },
+    {
+      "cell": 0,
+      "line": 33,
+      "blank": 1,
+      "skeleton_line": "__________('2.1.2_cleaned_data.csv', __________)",
+      "expected": "index=False",
+      "low_confidence": false,
+      "score": 0.0,
+      "section": ""
+    }
+  ]
+}
