@@ -86,7 +86,7 @@ def list_questions():
             "title": clean_title(e.get("title", "")),
             "type": e["type"],
             "has_material": material_dir(qid).exists(),
-            "saved": bool(att and att.get("cells")),
+            "saved": bool(att and (att.get("cells") or att.get("text_answer") or att.get("outline_fills"))),
             "last_score": last,
             "attempts": len(att["history"]) if att and att.get("history") else 0,
         })
@@ -104,6 +104,16 @@ def question_detail(qid: str):
     mdir = material_dir(qid)
     if mdir.exists():
         files = [f.name for f in sorted(mdir.iterdir()) if f.is_file()]
+    outline = None
+    if entry["type"] == "outline":
+        o = load_outline(qid)
+        if o is None:
+            raise HTTPException(500, "大纲空位数据缺失，请运行 scripts/build_outline_answers.py")
+        # 不下发 expected，避免答案泄露
+        outline = {
+            "paragraphs": o["paragraphs"],
+            "sections": [b["section"] for b in o["blanks"]],
+        }
     return {
         "qid": qid,
         "title": clean_title(entry.get("title", "")),
@@ -114,11 +124,14 @@ def question_detail(qid: str):
         "rubric_md": read_md(qid, "rubric"),
         "cells": cells,
         "files": files,
+        "outline": outline,
         "attempt": {
             "saved_at": att.get("saved_at") if att else None,
             "history": att.get("history", []) if att else [],
             "text_answer": att.get("text_answer", "") if att else "",
             "text_result": att.get("text_result") if att else None,
+            "outline_fills": att.get("outline_fills", []) if att else [],
+            "outline_result": att.get("outline_result") if att else None,
         },
     }
 
@@ -215,6 +228,7 @@ def run_cell(qid: str, req: RunCellReq):
 class SaveReq(BaseModel):
     cells: list[str] | None = None
     text_answer: str | None = None
+    outline_fills: list[str] | None = None
 
 
 @app.post("/api/questions/{qid}/save")
@@ -224,9 +238,62 @@ def save(qid: str, req: SaveReq):
         att["cells"] = req.cells
     if req.text_answer is not None:
         att["text_answer"] = req.text_answer
+    if req.outline_fills is not None:
+        att["outline_fills"] = req.outline_fills
     att["saved_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
     save_attempt(qid, att)
     return {"ok": True, "saved_at": att["saved_at"]}
+
+
+class OutlineGradeReq(BaseModel):
+    outline_fills: list[str]
+
+
+def load_outline(qid: str) -> dict | None:
+    f = ANSWERS / f"{qid}.outline.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+
+@app.post("/api/questions/{qid}/grade-outline")
+def grade_outline(qid: str, req: OutlineGradeReq):
+    """大纲填空题：每空与标准答案做相似度比对（评分细则：与答案类似得1分）。"""
+    import difflib
+
+    outline = load_outline(qid)
+    if outline is None:
+        raise HTTPException(404, "该题暂无大纲空位数据")
+    fills = req.outline_fills
+    if len(fills) != len(outline["blanks"]):
+        raise HTTPException(400, f"需提交 {len(outline['blanks'])} 个空位的填写")
+
+    def norm(s: str) -> str:
+        return re.sub(r"[\s，。、；：,.;:'\"（）()]+", "", s or "")
+
+    def similar(yours: str, expect: str) -> bool:
+        a, b = norm(yours), norm(expect)
+        if not a:
+            return False
+        if a == b or a in b or b in a:
+            return True
+        return difflib.SequenceMatcher(None, a, b).ratio() >= 0.5
+
+    items, earned = [], 0
+    for fill, blank in zip(fills, outline["blanks"]):
+        ok = similar(fill, blank["expected"])
+        earned += 1 if ok else 0
+        items.append({
+            "section": blank["section"], "yours": (fill or "").strip(),
+            "expected": blank["expected"], "earned": 1 if ok else 0, "full": 1,
+        })
+
+    total = len(items)
+    att = load_attempt(qid) or {"qid": qid, "history": []}
+    att["outline_fills"] = fills
+    att["saved_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    att["history"].append({"ts": att["saved_at"], "earned": earned, "total": total})
+    att["outline_result"] = {"earned": earned, "total": total, "items": items}
+    save_attempt(qid, att)
+    return {"earned": earned, "total": total, "items": items}
 
 
 @app.post("/api/questions/{qid}/grade")
@@ -259,11 +326,29 @@ def reset(qid: str):
 
 @app.get("/api/questions/{qid}/answer")
 def answer(qid: str):
-    """参考答案（逐空）与逐步解析。"""
+    """参考答案（逐空）与逐步解析。文本题无逐空答案时仍返回参考答卷。"""
     f = ANSWERS / f"{qid}.json"
-    if not f.exists():
-        raise HTTPException(404, "该题暂无参考答案")
-    d = json.loads(f.read_text(encoding="utf-8"))
+    d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"blanks": []}
+    # 大纲/方案填空题：把每空合成为 lines 表（复用前端展示）
+    if not d["blanks"]:
+        outline = load_outline(qid)
+        if outline:
+            def skeleton_of(blank_idx: int) -> str:
+                # 找到包含该空位的段落原文（行内空位自带上下文）
+                for text, bi in outline["paragraphs"]:
+                    if bi < 0:
+                        continue
+                    n = len(re.findall(r"_{4,}", text)) or 1
+                    if bi <= blank_idx < bi + n:
+                        return text if "_" in text else f"【{outline['blanks'][bi]['section']}】{text}_____"
+                return "_____"
+
+            d = {"blanks": [
+                {"cell": 0, "line": i, "blank": 0, "section": "",
+                 "skeleton_line": skeleton_of(i),
+                 "expected": b["expected"]}
+                for i, b in enumerate(outline["blanks"])
+            ]}
     # 逐行聚合空位便于展示
     lines: dict = {}
     for b in d["blanks"]:
@@ -343,6 +428,14 @@ def grade_text(qid: str, req: TextGradeReq):
     att["text_answer"] = req.answer
     att["text_result"] = data
     att["saved_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    # 记入历史，侧栏才能像代码题一样显示分数徽标
+    try:
+        earned, total = float(data["earned"]), float(data["total"])
+        att.setdefault("history", []).append({
+            "ts": att["saved_at"], "earned": earned, "total": total,
+        })
+    except (KeyError, TypeError, ValueError):
+        pass  # AI 返回异常结构时不记历史，不影响展示
     save_attempt(qid, att)
     return data
 

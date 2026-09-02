@@ -1,507 +1,507 @@
 [
-  {
-    "qid": "1.1.1",
-    "chapter": "1.1",
-    "chapter_name": "业务数据处理",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "智能医疗系统中的业务数据处理流程设计 [​](#智能医疗系统中的业务数据处理流程设计)",
-    "type": "code"
+ {
+  "qid": "1.1.1",
+  "chapter": "1.1",
+  "chapter_name": "业务数据处理",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "1.1.2",
-    "chapter": "1.1",
-    "chapter_name": "业务数据处理",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "智能农业系统中的业务数据采集和处理流程设计 [​](#智能农业系统中的业务数据采集和处理流程设计)",
-    "type": "code"
+  "title": "智能医疗系统中的业务数据处理流程设计 [​](#智能医疗系统中的业务数据处理流程设计)",
+  "type": "code"
+ },
+ {
+  "qid": "1.1.2",
+  "chapter": "1.1",
+  "chapter_name": "业务数据处理",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "1.1.3",
-    "chapter": "1.1",
-    "chapter_name": "业务数据处理",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "金融机构信用评估系统中的业务数据审核流程设计 [​](#金融机构信用评估系统中的业务数据审核流程设计)",
-    "type": "code"
+  "title": "智能农业系统中的业务数据采集和处理流程设计 [​](#智能农业系统中的业务数据采集和处理流程设计)",
+  "type": "code"
+ },
+ {
+  "qid": "1.1.3",
+  "chapter": "1.1",
+  "chapter_name": "业务数据处理",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "1.1.4",
-    "chapter": "1.1",
-    "chapter_name": "业务数据处理",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "电商平台用户行为分析系统的数据采集与处理流程设计 [​](#电商平台用户行为分析系统的数据采集与处理流程设计)",
-    "type": "code"
+  "title": "金融机构信用评估系统中的业务数据审核流程设计 [​](#金融机构信用评估系统中的业务数据审核流程设计)",
+  "type": "code"
+ },
+ {
+  "qid": "1.1.4",
+  "chapter": "1.1",
+  "chapter_name": "业务数据处理",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "1.1.5",
-    "chapter": "1.1",
-    "chapter_name": "业务数据处理",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "智能交通系统的数据采集、处理和审核流程设计 [​](#智能交通系统的数据采集、处理和审核流程设计)",
-    "type": "code"
+  "title": "电商平台用户行为分析系统的数据采集与处理流程设计 [​](#电商平台用户行为分析系统的数据采集与处理流程设计)",
+  "type": "code"
+ },
+ {
+  "qid": "1.1.5",
+  "chapter": "1.1",
+  "chapter_name": "业务数据处理",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "1.2.1",
-    "chapter": "1.2",
-    "chapter_name": "业务数据采集与处理设计（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "顾客评价情感识别业务模块效果优化 [​](#顾客评价情感识别业务模块效果优化)",
-    "type": "text"
+  "title": "智能交通系统的数据采集、处理和审核流程设计 [​](#智能交通系统的数据采集、处理和审核流程设计)",
+  "type": "code"
+ },
+ {
+  "qid": "1.2.1",
+  "chapter": "1.2",
+  "chapter_name": "业务数据采集与处理设计（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "1.2.2",
-    "chapter": "1.2",
-    "chapter_name": "业务数据采集与处理设计（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "老年人健康监测与管理服务业务模块效果优化 [​](#老年人健康监测与管理服务业务模块效果优化)",
-    "type": "text"
+  "title": "顾客评价情感识别业务模块效果优化 [​](#顾客评价情感识别业务模块效果优化)",
+  "type": "text"
+ },
+ {
+  "qid": "1.2.2",
+  "chapter": "1.2",
+  "chapter_name": "业务数据采集与处理设计（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "1.2.3",
-    "chapter": "1.2",
-    "chapter_name": "业务数据采集与处理设计（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "智慧金融服务业务模块效果优化 [​](#智慧金融服务业务模块效果优化)",
-    "type": "text"
+  "title": "老年人健康监测与管理服务业务模块效果优化 [​](#老年人健康监测与管理服务业务模块效果优化)",
+  "type": "text"
+ },
+ {
+  "qid": "1.2.3",
+  "chapter": "1.2",
+  "chapter_name": "业务数据采集与处理设计（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "1.2.4",
-    "chapter": "1.2",
-    "chapter_name": "业务数据采集与处理设计（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "智能卖点生成系统业务模块效果优化 [​](#智能卖点生成系统业务模块效果优化)",
-    "type": "text"
+  "title": "智慧金融服务业务模块效果优化 [​](#智慧金融服务业务模块效果优化)",
+  "type": "text"
+ },
+ {
+  "qid": "1.2.4",
+  "chapter": "1.2",
+  "chapter_name": "业务数据采集与处理设计（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "1.2.5",
-    "chapter": "1.2",
-    "chapter_name": "业务数据采集与处理设计（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "腾讯云智能数智人系统业务模块效果优化 [​](#腾讯云智能数智人系统业务模块效果优化)",
-    "type": "text"
+  "title": "智能卖点生成系统业务模块效果优化 [​](#智能卖点生成系统业务模块效果优化)",
+  "type": "text"
+ },
+ {
+  "qid": "1.2.5",
+  "chapter": "1.2",
+  "chapter_name": "业务数据采集与处理设计（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "2.1.1",
-    "chapter": "2.1",
-    "chapter_name": "数据统计与可视化分析",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "智慧交通中燃油效率模型的数据清洗和标注流程设计 [​](#智慧交通中燃油效率模型的数据清洗和标注流程设计)",
-    "type": "code"
+  "title": "腾讯云智能数智人系统业务模块效果优化 [​](#腾讯云智能数智人系统业务模块效果优化)",
+  "type": "text"
+ },
+ {
+  "qid": "2.1.1",
+  "chapter": "2.1",
+  "chapter_name": "数据统计与可视化分析",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "2.1.2",
-    "chapter": "2.1",
-    "chapter_name": "数据统计与可视化分析",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "低碳生活行为影响因素数据清洗和标注流程设计 [​](#低碳生活行为影响因素数据清洗和标注流程设计)",
-    "type": "code"
+  "title": "智慧交通中燃油效率模型的数据清洗和标注流程设计 [​](#智慧交通中燃油效率模型的数据清洗和标注流程设计)",
+  "type": "code"
+ },
+ {
+  "qid": "2.1.2",
+  "chapter": "2.1",
+  "chapter_name": "数据统计与可视化分析",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "2.1.3",
-    "chapter": "2.1",
-    "chapter_name": "数据统计与可视化分析",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "信用评分模型数据清洗和标注流程设计 [​](#信用评分模型数据清洗和标注流程设计)",
-    "type": "code"
+  "title": "低碳生活行为影响因素数据清洗和标注流程设计 [​](#低碳生活行为影响因素数据清洗和标注流程设计)",
+  "type": "code"
+ },
+ {
+  "qid": "2.1.3",
+  "chapter": "2.1",
+  "chapter_name": "数据统计与可视化分析",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "2.1.4",
-    "chapter": "2.1",
-    "chapter_name": "数据统计与可视化分析",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "医疗研究数据清洗和标注设计 [​](#医疗研究数据清洗和标注设计)",
-    "type": "code"
+  "title": "信用评分模型数据清洗和标注流程设计 [​](#信用评分模型数据清洗和标注流程设计)",
+  "type": "code"
+ },
+ {
+  "qid": "2.1.4",
+  "chapter": "2.1",
+  "chapter_name": "数据统计与可视化分析",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "2.1.5",
-    "chapter": "2.1",
-    "chapter_name": "数据统计与可视化分析",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "健康与营养咨询数据预处理与数据规范设计 [​](#健康与营养咨询数据预处理与数据规范设计)",
-    "type": "code"
+  "title": "医疗研究数据清洗和标注设计 [​](#医疗研究数据清洗和标注设计)",
+  "type": "code"
+ },
+ {
+  "qid": "2.1.5",
+  "chapter": "2.1",
+  "chapter_name": "数据统计与可视化分析",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "2.2.1",
-    "chapter": "2.2",
-    "chapter_name": "数据分析报告",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "智能信用评分Logistic回归模型开发与测试 [​](#智能信用评分logistic回归模型开发与测试)",
-    "type": "code"
+  "title": "健康与营养咨询数据预处理与数据规范设计 [​](#健康与营养咨询数据预处理与数据规范设计)",
+  "type": "code"
+ },
+ {
+  "qid": "2.2.1",
+  "chapter": "2.2",
+  "chapter_name": "数据分析报告",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "2.2.2",
-    "chapter": "2.2",
-    "chapter_name": "数据分析报告",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "智慧交通中燃油效率随机森林模型开发与测试 [​](#智慧交通中燃油效率随机森林模型开发与测试)",
-    "type": "code"
+  "title": "智能信用评分Logistic回归模型开发与测试 [​](#智能信用评分logistic回归模型开发与测试)",
+  "type": "code"
+ },
+ {
+  "qid": "2.2.2",
+  "chapter": "2.2",
+  "chapter_name": "数据分析报告",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "2.2.3",
-    "chapter": "2.2",
-    "chapter_name": "数据分析报告",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "日常运动量随机森林预测模型开发与测试 [​](#日常运动量随机森林预测模型开发与测试)",
-    "type": "code"
+  "title": "智慧交通中燃油效率随机森林模型开发与测试 [​](#智慧交通中燃油效率随机森林模型开发与测试)",
+  "type": "code"
+ },
+ {
+  "qid": "2.2.3",
+  "chapter": "2.2",
+  "chapter_name": "数据分析报告",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "2.2.4",
-    "chapter": "2.2",
-    "chapter_name": "数据分析报告",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "低碳生活行为影响因素预测线性回归模型开发与测试 [​](#低碳生活行为影响因素预测线性回归模型开发与测试)",
-    "type": "code"
+  "title": "日常运动量随机森林预测模型开发与测试 [​](#日常运动量随机森林预测模型开发与测试)",
+  "type": "code"
+ },
+ {
+  "qid": "2.2.4",
+  "chapter": "2.2",
+  "chapter_name": "数据分析报告",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "2.2.5",
-    "chapter": "2.2",
-    "chapter_name": "数据分析报告",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "智能步数预测模型开发与测试 [​](#智能步数预测模型开发与测试)",
-    "type": "code"
+  "title": "低碳生活行为影响因素预测线性回归模型开发与测试 [​](#低碳生活行为影响因素预测线性回归模型开发与测试)",
+  "type": "code"
+ },
+ {
+  "qid": "2.2.5",
+  "chapter": "2.2",
+  "chapter_name": "数据分析报告",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "3.1.1",
-    "chapter": "3.1",
-    "chapter_name": "训练数据准备（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "answer-sheet": true
-    },
-    "title": "3.1.1 智能音箱产品的数据分析与优化 [​](#_3-1-1-智能音箱产品的数据分析与优化)",
-    "type": "text"
+  "title": "智能步数预测模型开发与测试 [​](#智能步数预测模型开发与测试)",
+  "type": "code"
+ },
+ {
+  "qid": "3.1.1",
+  "chapter": "3.1",
+  "chapter_name": "训练数据准备（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "3.1.2",
-    "chapter": "3.1",
-    "chapter_name": "训练数据准备（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "answer-sheet": true
-    },
-    "title": "3.1.2 智能照明系统的数据分析与优化 [​](#_3-1-2-智能照明系统的数据分析与优化)",
-    "type": "text"
+  "title": "3.1.1 智能音箱产品的数据分析与优化 [​](#_3-1-1-智能音箱产品的数据分析与优化)",
+  "type": "text"
+ },
+ {
+  "qid": "3.1.2",
+  "chapter": "3.1",
+  "chapter_name": "训练数据准备（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "3.1.3",
-    "chapter": "3.1",
-    "chapter_name": "训练数据准备（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "answer-sheet": true
-    },
-    "title": "3.1.3 智能健康手环的数据分析与优化 [​](#_3-1-3-智能健康手环的数据分析与优化)",
-    "type": "text"
+  "title": "3.1.2 智能照明系统的数据分析与优化 [​](#_3-1-2-智能照明系统的数据分析与优化)",
+  "type": "text"
+ },
+ {
+  "qid": "3.1.3",
+  "chapter": "3.1",
+  "chapter_name": "训练数据准备（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "3.1.4",
-    "chapter": "3.1",
-    "chapter_name": "训练数据准备（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "answer-sheet": true
-    },
-    "title": "3.1.4 智能健康监测系统的数据分析与优化 [​](#_3-1-4-智能健康监测系统的数据分析与优化)",
-    "type": "text"
+  "title": "3.1.3 智能健康手环的数据分析与优化 [​](#_3-1-3-智能健康手环的数据分析与优化)",
+  "type": "text"
+ },
+ {
+  "qid": "3.1.4",
+  "chapter": "3.1",
+  "chapter_name": "训练数据准备（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "3.1.5",
-    "chapter": "3.1",
-    "chapter_name": "训练数据准备（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "answer-sheet": true
-    },
-    "title": "3.1.5 智能家居环境控制系统的数据分析与优化 [​](#_3-1-5-智能家居环境控制系统的数据分析与优化)",
-    "type": "text"
+  "title": "3.1.4 智能健康监测系统的数据分析与优化 [​](#_3-1-4-智能健康监测系统的数据分析与优化)",
+  "type": "text"
+ },
+ {
+  "qid": "3.1.5",
+  "chapter": "3.1",
+  "chapter_name": "训练数据准备（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "3.2.1",
-    "chapter": "3.2",
-    "chapter_name": "模型应用与优化",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "3.2.1 图像识别评估系统交互流程设计 [​](#_3-2-1-图像识别评估系统交互流程设计)",
-    "type": "code"
+  "title": "3.1.5 智能家居环境控制系统的数据分析与优化 [​](#_3-1-5-智能家居环境控制系统的数据分析与优化)",
+  "type": "text"
+ },
+ {
+  "qid": "3.2.1",
+  "chapter": "3.2",
+  "chapter_name": "模型应用与优化",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "3.2.2",
-    "chapter": "3.2",
-    "chapter_name": "模型应用与优化",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "3.2.2 手写数字识别系统交互流程设计 [​](#_3-2-2-手写数字识别系统交互流程设计)",
-    "type": "code"
+  "title": "3.2.1 图像识别评估系统交互流程设计 [​](#_3-2-1-图像识别评估系统交互流程设计)",
+  "type": "code"
+ },
+ {
+  "qid": "3.2.2",
+  "chapter": "3.2",
+  "chapter_name": "模型应用与优化",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "3.2.3",
-    "chapter": "3.2",
-    "chapter_name": "模型应用与优化",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "3.2.3 面部表情识别系统交互流程设计 [​](#_3-2-3-面部表情识别系统交互流程设计)",
-    "type": "code"
+  "title": "3.2.2 手写数字识别系统交互流程设计 [​](#_3-2-2-手写数字识别系统交互流程设计)",
+  "type": "code"
+ },
+ {
+  "qid": "3.2.3",
+  "chapter": "3.2",
+  "chapter_name": "模型应用与优化",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "3.2.4",
-    "chapter": "3.2",
-    "chapter_name": "模型应用与优化",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "3.2.4 花朵智能识别系统交互流程设计 [​](#_3-2-4-花朵智能识别系统交互流程设计)",
-    "type": "code"
+  "title": "3.2.3 面部表情识别系统交互流程设计 [​](#_3-2-3-面部表情识别系统交互流程设计)",
+  "type": "code"
+ },
+ {
+  "qid": "3.2.4",
+  "chapter": "3.2",
+  "chapter_name": "模型应用与优化",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "3.2.5",
-    "chapter": "3.2",
-    "chapter_name": "模型应用与优化",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "step-by-step": true,
-      "code": true
-    },
-    "title": "3.2.5 人脸AI智能检测系统交互流程设计 [​](#_3-2-5-人脸ai智能检测系统交互流程设计)",
-    "type": "code"
+  "title": "3.2.4 花朵智能识别系统交互流程设计 [​](#_3-2-4-花朵智能识别系统交互流程设计)",
+  "type": "code"
+ },
+ {
+  "qid": "3.2.5",
+  "chapter": "3.2",
+  "chapter_name": "模型应用与优化",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "step-by-step": true,
+   "code": true
   },
-  {
-    "qid": "4.1.1",
-    "chapter": "4.1",
-    "chapter_name": "模型部署与监控（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "4.1.1 Label studio培训大纲编写 [​](#_4-1-1-label-studio培训大纲编写)",
-    "type": "text"
+  "title": "3.2.5 人脸AI智能检测系统交互流程设计 [​](#_3-2-5-人脸ai智能检测系统交互流程设计)",
+  "type": "code"
+ },
+ {
+  "qid": "4.1.1",
+  "chapter": "4.1",
+  "chapter_name": "模型部署与监控（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "4.1.2",
-    "chapter": "4.1",
-    "chapter_name": "模型部署与监控（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "4.1.2 爬虫培训大纲编写 [​](#_4-1-2-爬虫培训大纲编写)",
-    "type": "text"
+  "title": "4.1.1 Label studio培训大纲编写 [​](#_4-1-1-label-studio培训大纲编写)",
+  "type": "outline"
+ },
+ {
+  "qid": "4.1.2",
+  "chapter": "4.1",
+  "chapter_name": "模型部署与监控（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "4.1.3",
-    "chapter": "4.1",
-    "chapter_name": "模型部署与监控（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "4.1.3 数据清洗培训大纲编写 [​](#_4-1-3-数据清洗培训大纲编写)",
-    "type": "text"
+  "title": "4.1.2 爬虫培训大纲编写 [​](#_4-1-2-爬虫培训大纲编写)",
+  "type": "outline"
+ },
+ {
+  "qid": "4.1.3",
+  "chapter": "4.1",
+  "chapter_name": "模型部署与监控（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "4.1.4",
-    "chapter": "4.1",
-    "chapter_name": "模型部署与监控（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "4.1.4 Pandas数据清洗培训大纲编写 [​](#_4-1-4-pandas数据清洗培训大纲编写)",
-    "type": "text"
+  "title": "4.1.3 数据清洗培训大纲编写 [​](#_4-1-3-数据清洗培训大纲编写)",
+  "type": "outline"
+ },
+ {
+  "qid": "4.1.4",
+  "chapter": "4.1",
+  "chapter_name": "模型部署与监控（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "4.1.5",
-    "chapter": "4.1",
-    "chapter_name": "模型部署与监控（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "4.1.5 Python数据可视化培训大纲编写 [​](#_4-1-5-python数据可视化培训大纲编写)",
-    "type": "text"
+  "title": "4.1.4 Pandas数据清洗培训大纲编写 [​](#_4-1-4-pandas数据清洗培训大纲编写)",
+  "type": "outline"
+ },
+ {
+  "qid": "4.1.5",
+  "chapter": "4.1",
+  "chapter_name": "模型部署与监控（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "4.2.1",
-    "chapter": "4.2",
-    "chapter_name": "培训与指导（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "4.2.1 智能零售分析系统数据采集和处理指导 [​](#_4-2-1-智能零售分析系统数据采集和处理指导)",
-    "type": "text"
+  "title": "4.1.5 Python数据可视化培训大纲编写 [​](#_4-1-5-python数据可视化培训大纲编写)",
+  "type": "outline"
+ },
+ {
+  "qid": "4.2.1",
+  "chapter": "4.2",
+  "chapter_name": "培训与指导（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "4.2.2",
-    "chapter": "4.2",
-    "chapter_name": "培训与指导（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "4.2.2 AI辅助的医疗影像诊断系统数据采集和处理指导 [​](#_4-2-2-ai辅助的医疗影像诊断系统数据采集和处理指导)",
-    "type": "text"
+  "title": "4.2.1 智能零售分析系统数据采集和处理指导 [​](#_4-2-1-智能零售分析系统数据采集和处理指导)",
+  "type": "outline"
+ },
+ {
+  "qid": "4.2.2",
+  "chapter": "4.2",
+  "chapter_name": "培训与指导（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "4.2.3",
-    "chapter": "4.2",
-    "chapter_name": "培训与指导（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "4.2.3 AI智能安防监控系统采集和处理指导 [​](#_4-2-3-ai智能安防监控系统采集和处理指导)",
-    "type": "text"
+  "title": "4.2.2 AI辅助的医疗影像诊断系统数据采集和处理指导 [​](#_4-2-2-ai辅助的医疗影像诊断系统数据采集和处理指导)",
+  "type": "outline"
+ },
+ {
+  "qid": "4.2.3",
+  "chapter": "4.2",
+  "chapter_name": "培训与指导（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "4.2.4",
-    "chapter": "4.2",
-    "chapter_name": "培训与指导（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "4.2.4 自动驾驶汽车感知系统数据采集与标注指导 [​](#_4-2-4-自动驾驶汽车感知系统数据采集与标注指导)",
-    "type": "text"
+  "title": "4.2.3 AI智能安防监控系统采集和处理指导 [​](#_4-2-3-ai智能安防监控系统采集和处理指导)",
+  "type": "outline"
+ },
+ {
+  "qid": "4.2.4",
+  "chapter": "4.2",
+  "chapter_name": "培训与指导（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
   },
-  {
-    "qid": "4.2.5",
-    "chapter": "4.2",
-    "chapter_name": "培训与指导（文本题）",
-    "pages": {
-      "question": true,
-      "rubric": true,
-      "answer-sheet": true
-    },
-    "title": "4.2.5 智能化数据标注在文化遗产数字化保护中的应用指导 [​](#_4-2-5-智能化数据标注在文化遗产数字化保护中的应用指导)",
-    "type": "text"
-  }
+  "title": "4.2.4 自动驾驶汽车感知系统数据采集与标注指导 [​](#_4-2-4-自动驾驶汽车感知系统数据采集与标注指导)",
+  "type": "outline"
+ },
+ {
+  "qid": "4.2.5",
+  "chapter": "4.2",
+  "chapter_name": "培训与指导（文本题）",
+  "pages": {
+   "question": true,
+   "rubric": true,
+   "answer-sheet": true
+  },
+  "title": "4.2.5 智能化数据标注在文化遗产数字化保护中的应用指导 [​](#_4-2-5-智能化数据标注在文化遗产数字化保护中的应用指导)",
+  "type": "outline"
+ }
 ]

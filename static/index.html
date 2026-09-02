@@ -84,6 +84,16 @@ header .sub { font-size: 12px; opacity: .85; }
 }
 .cellout.err { color: #ffb3b3; }
 #text-answer { width: 100%; min-height: 320px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; line-height: 1.8; }
+/* 大纲填空题文档视图 */
+.outline-doc { background: #fafbfd; border: 1px solid var(--line); border-radius: 6px; padding: 18px 22px; font-size: 14px; line-height: 1.9; }
+.outline-doc .ol-head { font-weight: 700; color: #26374d; margin-top: 12px; }
+.outline-doc .ol-line { color: #55677d; }
+.outline-doc .ol-goal { }
+.outline-doc .ol-goal input {
+  display: inline-block; min-width: 180px; width: 32%; border: none; border-bottom: 2px solid #8aa2bd;
+  background: transparent; padding: 2px 6px; font-size: 14px; outline: none; border-radius: 0;
+}
+.outline-doc .ol-goal input:focus { border-bottom-color: var(--blue); background: #fff; }
 /* 操作条 */
 .actions { display: flex; gap: 10px; margin: 4px 0 16px; flex-wrap: wrap; }
 button {
@@ -203,7 +213,7 @@ async function loadQuestions() {
       const b = q.last_score
         ? `<span class="badge ${q.last_score.earned >= q.last_score.total*0.6 ? 'done' : 'todo'}">${q.last_score.earned}/${q.last_score.total}</span>`
         : (q.saved ? '<span class="badge done">已保存</span>' : '');
-      const ty = q.type === 'code' ? '' : '<span class="badge type">文本</span>';
+      const ty = q.type === 'code' ? '' : `<span class="badge type">${q.type === 'outline' ? '填空' : '文本'}</span>`;
       return `<div class="qitem" data-qid="${q.qid}"><span class="qid">${q.qid}</span><span class="t" title="${esc(q.title)}">${esc(q.title)}</span>${ty}${b}</div>`;
     }).join('');
     bar.appendChild(div);
@@ -218,6 +228,7 @@ async function openQuestion(qid) {
   const d = await (await fetch(`/api/questions/${qid}`)).json();
   state.detail = d;
   const isCode = d.type === 'code';
+  const isOutline = d.type === 'outline';
   const files = d.files.length
     ? `<div class="files">📁 ${d.files.map(f => `<a href="/api/material/${qid}/${encodeURIComponent(f)}" download>${esc(f)}</a>`).join('')}</div>` : '';
   const hist = d.attempt.history.length
@@ -226,7 +237,7 @@ async function openQuestion(qid) {
   $('#main').innerHTML = `
     <div class="card">
       <h2><span style="font-family:var(--font-mono)">${qid}</span> ${esc(d.title)}
-        <span class="tag">${isCode ? '代码题 · 自动评分' : '文本题 · AI评分'}</span></h2>
+        <span class="tag">${isCode ? '代码题 · 自动评分' : isOutline ? '大纲填空题 · 自动评分' : '文本题 · AI评分'}</span></h2>
       ${files}${hist}
     </div>
     <div class="card collapsible">
@@ -238,7 +249,7 @@ async function openQuestion(qid) {
       <div class="body md">${mdToHtml(d.rubric_md)}</div>
     </div>
     <div class="actions">
-      ${isCode ? '<button class="primary" onclick="doGrade()">▶ 运行并评分</button>' : '<button class="primary" onclick="doTextGrade()">🤖 AI 评分</button>'}
+      ${isCode ? '<button class="primary" onclick="doGrade()">▶ 运行并评分</button>' : isOutline ? '<button class="primary" onclick="doOutlineGrade()">✅ 对答案评分</button>' : '<button class="primary" onclick="doTextGrade()">🤖 AI 评分</button>'}
       <button class="success" onclick="doSave()">💾 保存</button>
       <button class="danger" onclick="doReset()">↺ 重做</button>
       <button onclick="toggleAnswer()">📖 查看参考答案</button>
@@ -284,6 +295,24 @@ async function openQuestion(qid) {
       ta.style.height = Math.min(ta.scrollHeight + 20, 600) + 'px';
       ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 20, 600) + 'px'; };
     });
+  } else if (isOutline) {
+    const fills = d.attempt.outline_fills || [];
+    const paras = d.outline.paragraphs;
+    // 节标题：「学习目标」段落的紧邻前一段，或编号标题行（4.2.x 的 "1. 数据源确定"）
+    const heads = new Set(paras.map((p, i) => (p[0].startsWith('学习目标') || /^\d+[.、]/.test(p[0])) && i >= 0 && p[1] < 0 ? i : -1).filter(i => i >= 0));
+    $('#answer-area').innerHTML = `
+      <div class="outline-doc">${paras.map(([text, bi], i) => {
+        if (bi < 0) return `<div class="${heads.has(i) ? 'ol-head' : 'ol-line'}">${esc(text)}</div>`;
+        // 行内空位：按 _____ 拆分，空位处放输入框（4.1.x 为整行空位，等价于尾部一个）
+        const parts = text.split(/_{4,}/);
+        const n = Math.max(1, parts.length - 1);
+        let html = parts[0];
+        for (let k = 0; k < n; k++)
+          html += `<input id="fill-${bi + k}" placeholder="填写…" value="${esc(fills[bi + k] || '')}">` + (parts[k + 1] || '');
+        return `<div class="ol-goal">${html}</div>`;
+      }).join('')}
+      <div class="hint">在下划线处填写内容，完成后点击「✅ 对答案评分」。</div></div>`;
+    if (d.attempt.outline_result) renderOutlineResult(d.attempt.outline_result);
   } else {
     $('#answer-area').innerHTML = `
       <textarea id="text-answer" placeholder="在此输入你的答案（设计流程 / 分析报告 / 培训大纲等）...">${esc(d.attempt.text_answer || '')}</textarea>
@@ -300,7 +329,9 @@ function getCells() {
 
 async function doSave() {
   const d = state.detail;
-  const body = d.type === 'code' ? { cells: getCells() } : { text_answer: $(`#text-answer`).value };
+  const body = d.type === 'code' ? { cells: getCells() }
+    : d.type === 'outline' ? { outline_fills: getOutlineFills() }
+    : { text_answer: $(`#text-answer`).value };
   if (d.type === 'code') {
     const ta = $(`#text-answer`);
     if (ta) body.text_answer = ta.value;  // 代码题附带文字作答
@@ -422,7 +453,7 @@ async function toggleAnswer() {
     <tr><td class="code">${esc(l.skeleton_line.trim()).replace(/_{4,}/g, m => `<u style="color:#888">${m}</u>`)}</td>
     <td class="code">${l.fills.map(f => f ? esc(f) : '<i>—</i>').join(' ｜ ')}</td></tr>`).join('');
   $('#answer-body').innerHTML = `
-    <table class="blanks"><tr><th style="width:55%">题目代码</th><th>参考填充</th></tr>${lines}</table>
+    ${lines ? `<table class="blanks"><tr><th style="width:55%">题目代码</th><th>参考填充</th></tr>${lines}</table>` : ''}
     ${r.step_md ? '<h2 style="font-size:14px;margin:16px 0 8px">逐步解析</h2><div class="md">' + mdToHtml(r.step_md) + '</div>' : ''}
     ${r.answer_sheet_md ? '<h2 style="font-size:14px;margin:16px 0 8px">参考答卷</h2><div class="md">' + mdToHtml(r.answer_sheet_md) + '</div>' : ''}`;
   panel.style.display = 'block'; state.answerShown = true;
@@ -442,6 +473,48 @@ async function importJupyter() {
   state.detail.cells = r.cells;
   r.cells.forEach((src, i) => { const ta = $(`#cell-${i}`); if (ta) ta.value = src; });
   $(`#status-msg`).textContent = '已从 Jupyter 导入，可直接「▶ 运行并评分」。';
+}
+
+/* ---------- 大纲填空题 ---------- */
+function getOutlineFills() {
+  const out = [];
+  for (const [text, bi] of state.detail.outline.paragraphs) {
+    if (bi < 0) continue;
+    const n = Math.max(1, text.split(/_{4,}/).length - 1);
+    for (let k = 0; k < n; k++) out.push($(`#fill-${bi + k}`).value);
+  }
+  return out;
+}
+
+async function doOutlineGrade() {
+  const qid = state.current;
+  const btn = event.target; btn.disabled = true; btn.textContent = '⏳ 评分中…';
+  try {
+    const r = await (await fetch(`/api/questions/${qid}/grade-outline`, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ outline_fills: getOutlineFills() })
+    })).json();
+    if (r.detail) { alert(r.detail); return; }
+    renderOutlineResult(r);
+    loadQuestions();
+    $(`#status-msg`).textContent = `得分 ${r.earned}/${r.total}`;
+  } finally { btn.disabled = false; btn.textContent = '✅ 对答案评分'; }
+}
+
+function renderOutlineResult(r) {
+  const area = $('#report-area'); area.style.display = 'block';
+  const rows = (r.items || []).map(i => `
+    <tr><td>${esc(i.section)}</td>
+    <td class="code">${esc(i.yours) || '<i>（未填）</i>'}</td>
+    <td class="code">${esc(i.expected)}</td>
+    <td style="color:${i.earned ? 'var(--green)' : 'var(--red)'};font-weight:600">${i.earned} / ${i.full}</td></tr>`).join('');
+  area.innerHTML = `
+    <h2>✅ 大纲填空评分 <span class="tag">${r.earned} / ${r.total} 分</span></h2>
+    <div class="score-banner ${r.earned >= r.total*0.6 ? 'good' : 'bad'}">
+      <div class="num">${r.earned}<span style="font-size:16px;opacity:.8"> / ${r.total}</span></div>
+      <div class="info"><b>评分标准</b><br>与参考答案类似（同义表述也算）每空得 1 分，共 ${r.total} 分。</div>
+    </div>
+    <table class="blanks"><tr><th style="width:20%">章节</th><th style="width:30%">你的填写</th><th style="width:38%">参考答案</th><th>得分</th></tr>${rows}</table>`;
 }
 
 /* ---------- 文本题 AI 评分 ---------- */
