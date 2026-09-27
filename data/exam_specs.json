@@ -1,0 +1,26 @@
+{
+  "duration_minutes": 120,
+  "pass_score": 60,
+  "official": {
+    "name": "官方模拟卷",
+    "questions": [
+      {"qid": "1.1.1", "points": 25, "minutes": 30},
+      {"qid": "2.1.1", "points": 15, "minutes": 20},
+      {"qid": "2.2.1", "points": 20, "minutes": 20},
+      {"qid": "3.1.1", "points": 15, "minutes": 20},
+      {"qid": "3.2.1", "points": 20, "minutes": 20},
+      {"qid": "4.2.1", "points": 5, "minutes": 10}
+    ]
+  },
+  "random": {
+    "name": "随机抽题模拟卷",
+    "groups": [
+      {"pools": ["1.1", "1.2"], "pick": 1, "points": 25, "minutes": 30},
+      {"pools": ["2.1"], "pick": 1, "points": 15, "minutes": 20},
+      {"pools": ["2.2"], "pick": 1, "points": 20, "minutes": 20},
+      {"pools": ["3.1"], "pick": 1, "points": 15, "minutes": 20},
+      {"pools": ["3.2"], "pick": 1, "points": 20, "minutes": 20},
+      {"pools": ["4.1", "4.2"], "pick": 1, "points": 5, "minutes": 10}
+    ]
+  }
+}
