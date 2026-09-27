@@ -276,16 +276,14 @@ def grade_code(qid: str, cells: list[str]) -> dict:
 
 
 def grade_text_answer(qid: str, answer: str, max_points: float | None = None) -> dict:
-    """LLM 文本评分（测试打桩点）；未配置返回 pending。"""
+    """LLM 文本评分（测试打桩点）；未配置或调用失败均返回 pending（spec §7）。"""
     import llm as llm_mod
     try:
         if max_points is None:
             return llm_mod.grade_text(qid, answer)
         return llm_mod.grade_text_partial(qid, answer, max_points)
-    except llm_mod.LLMNotConfigured:
+    except Exception:  # 未配置 / LLMError / SDK 网络或解析异常一律待评分，不阻断交卷
         return {"pending": True}
-    except llm_mod.LLMError as e:
-        raise HTTPException(500, f"大模型调用失败: {e}") from e
 
 
 def _outline_items(qid: str, fills: list[str]) -> dict:
@@ -331,11 +329,13 @@ def _grade_one(q: dict) -> dict:
             if text and s["residual_points"] > 0:
                 llm = grade_text_answer(qid, text, max_points=s["residual_points"])
                 ts = score_text_weighted(llm, s["residual_points"])
-                earned = round(min(earned - (s["residual_earned"] or 0) + ts["earned"],
-                                   q["points"]), 1)
-                detail["text_partial"] = ts
                 if ts.get("pending"):
                     pending_note = f"{qid} 文字部分待评分（按 0 分计）"
+                    # 文字部分待评分：保留 stdout 已挣的残差分，不扣回
+                else:
+                    earned = round(min(earned - (s["residual_earned"] or 0) + ts["earned"],
+                                       q["points"]), 1)
+                detail["text_partial"] = ts
             # 回退模式下（residual_points == 0 且 rate-fallback）文字部分已包含在整体折算中，不重复计
             return {"qid": qid, "title": q["title"], "unit_name": q["unit_name"],
                     "points": q["points"], "earned": earned,
