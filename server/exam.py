@@ -75,3 +75,94 @@ def build_paper(mode: str, rng: random.Random) -> list[dict]:
                 paper.append(_mk(qid, g["points"], g["minutes"]))
         return paper
     raise ValueError(f"未知考试模式: {mode}")
+
+
+# ---------- 会话状态机 ----------
+import secrets
+import time as _time
+
+
+class ExamError(Exception):
+    """考试状态非法操作（路由层转 409/400）。"""
+
+
+def new_exam(mode: str, now: float | None = None) -> dict:
+    now = _time.time() if now is None else now
+    seed = secrets.randbits(32)
+    paper = build_paper(mode, random.Random(seed))
+    specs = load_specs()
+    return {
+        "id": _time.strftime("%Y%m%d%H%M%S") + "-" + secrets.token_hex(3),
+        "mode": mode,
+        "mode_name": specs[mode]["name"],
+        "seed": seed,
+        "status": "active",
+        "created_at": now,
+        "seg_start": now,          # 当前段开始时间；paused 时为 None
+        "accumulated_seconds": 0,  # 已作答累计秒数
+        "duration_seconds": specs["duration_minutes"] * 60,
+        "pass_score": specs["pass_score"],
+        "questions": [
+            {**q, "answer": None} for q in paper
+        ],  # answer: {cells?, text_answer?, outline_fills?}
+        "result": None,
+    }
+
+
+def exam_path(exam_id: str) -> Path:
+    return EXAMS_DIR / f"{exam_id}.json"
+
+
+def save_exam(e: dict) -> None:
+    EXAMS_DIR.mkdir(exist_ok=True)
+    exam_path(e["id"]).write_text(
+        json.dumps(e, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+
+
+def load_exam(exam_id: str) -> dict | None:
+    p = exam_path(exam_id)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def list_exams() -> list[dict]:
+    if not EXAMS_DIR.exists():
+        return []
+    out = []
+    for p in sorted(EXAMS_DIR.glob("*.json")):
+        try:
+            out.append(json.loads(p.read_text(encoding="utf-8")))
+        except (json.JSONDecodeError, OSError):
+            continue
+    return out
+
+
+def settle_time(e: dict, now: float) -> None:
+    """active 时把当前段结算进累计用时（不改变状态）。"""
+    if e["status"] == "active" and e["seg_start"] is not None:
+        e["accumulated_seconds"] += max(0.0, now - e["seg_start"])
+        e["seg_start"] = now
+
+
+def remaining_seconds(e: dict, now: float) -> float:
+    used = e["accumulated_seconds"]
+    if e["status"] == "active" and e["seg_start"] is not None:
+        used += max(0.0, now - e["seg_start"])
+    return max(0.0, e["duration_seconds"] - used)
+
+
+def pause_exam(e: dict, now: float) -> dict:
+    if e["status"] != "active":
+        raise ExamError("只有进行中的考试才能暂停")
+    settle_time(e, now)
+    e["status"] = "paused"
+    e["seg_start"] = None
+    return e
+
+
+def resume_exam(e: dict, now: float) -> dict:
+    if e["status"] != "paused":
+        raise ExamError("只有已暂停的考试才能续考")
+    e["status"] = "active"
+    e["seg_start"] = now
+    return e
