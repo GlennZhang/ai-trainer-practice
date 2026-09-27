@@ -138,6 +138,7 @@ table.blanks td.code { font-family: var(--font-mono); font-size: 12px; }
   <h1>人工智能训练师（三级）实操练习平台</h1>
   <span class="sub">代码题自动评分 · 文本题AI辅助评分</span>
   <span id="llm-badge">AI: 检测中…</span>
+  <button id="exam-nav-btn" onclick="examHome()" style="margin-left:8px;border:none;border-radius:6px;padding:5px 14px;font-size:13px;cursor:pointer;background:rgba(255,255,255,.18);color:#fff;">📝 模拟考试</button>
 </header>
 <div class="layout">
   <nav id="sidebar"></nav>
@@ -561,5 +562,6 @@ function renderTextResult(r) {
 loadQuestions();
 refreshLlmHint();
 </script>
+<script src="/exam.js"></script>
 </body>
 </html>
