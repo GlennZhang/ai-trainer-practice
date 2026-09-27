@@ -408,5 +408,10 @@ def grade_text(qid: str, req: TextGradeReq):
     return data
 
 
+# 考试子路由（静态挂载之前）
+from exam import router as exam_router  # noqa: E402
+app.include_router(exam_router)
+
+
 # 静态前端
 app.mount("/", StaticFiles(directory=ROOT / "static", html=True), name="static")
