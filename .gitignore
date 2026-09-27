@@ -9,6 +9,7 @@ __pycache__/
 
 # ---- 个人作答数据与成绩历史 ----
 attempts/
+exams/
 
 # ---- 运行时工作目录（每次执行/评分的临时拷贝）----
 work/
@@ -18,3 +19,4 @@ answers/*.ref_outputs.json
 
 # ---- 日志 ----
 *.log
+.gstack/
