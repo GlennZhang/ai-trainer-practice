@@ -166,3 +166,95 @@ def resume_exam(e: dict, now: float) -> dict:
     e["status"] = "active"
     e["seg_start"] = now
     return e
+
+
+# ---------- 加权计分（纯函数，不执行代码） ----------
+
+SECTION_POINTS_RE = re.compile(r"(\d+(?:\.\d+)?)\s*分")
+
+
+def _section_points(section: str) -> float | None:
+    m = SECTION_POINTS_RE.search(section or "")
+    return float(m.group(1)) if m else None
+
+
+def score_code_weighted(grade_result: dict, rubric_total: float) -> dict:
+    """按空位 section 注释（含"N分"）分组加权。
+
+    - 组内：组配分 × (组内正确空数/组内总空数)
+    - 残差 = 配分 − 分组和：stdout 与参考一致时全给（对应截图/输出类细则项）
+    - section 无分数标注、分组和为 0 或超过配分 → 回退 grade 的得分率结果
+    """
+    blanks = grade_result.get("blank_results", [])
+    groups: dict[str, dict] = {}
+    order: list[str] = []
+    for b in blanks:
+        sec = b.get("section") or ""
+        if sec not in groups:
+            groups[sec] = {"section": sec, "points": _section_points(sec),
+                           "correct": 0, "total": 0}
+            order.append(sec)
+        g = groups[sec]
+        g["total"] += 1
+        g["correct"] += 1 if b.get("correct") else 0
+
+    parsed = [groups[s] for s in order if groups[s]["points"]]
+    unparsed = [groups[s] for s in order if not groups[s]["points"]]
+    group_sum = round(sum(g["points"] for g in parsed), 2)
+
+    if not parsed or unparsed or not (0 < group_sum <= rubric_total):
+        return {
+            "earned": round(min(float(grade_result.get("earned", 0)), rubric_total), 1),
+            "method": "rate-fallback",
+            "groups": [],
+            "residual_points": 0, "residual_earned": None,
+            "note": "空位未标注细则配分或标注异常，按整体得分率折算计分（存在 ±2 分级误差）",
+        }
+
+    out_groups = []
+    earned = 0.0
+    for g in parsed:
+        g_earned = round(g["points"] * (g["correct"] / g["total"]), 2)
+        earned += g_earned
+        out_groups.append({**g, "earned": g_earned})
+    residual = round(rubric_total - group_sum, 2)
+    residual_earned = residual if grade_result.get("stdout_match") else 0.0
+    earned += residual_earned
+    return {
+        "earned": round(min(earned, rubric_total), 1),
+        "method": "section-weighted",
+        "groups": out_groups,
+        "residual_points": residual,
+        "residual_earned": residual_earned,
+        "note": "按评分细则配分加权；组内按空位正确率折算" if residual == 0 else
+                "按评分细则配分加权；残差分对应输出/截图类细则项",
+    }
+
+
+def score_outline_weighted(outline_result: dict, rubric_total: float) -> dict:
+    """大纲题：空位相似度得分率 × 配分（官方细则为每空 1 分共 5 分，天然对齐）。"""
+    earned_n, total_n = outline_result.get("earned", 0), outline_result.get("total", 0)
+    earned = round(rubric_total * (earned_n / total_n), 1) if total_n else 0.0
+    return {"earned": earned, "method": "outline-rate",
+            "items": outline_result.get("items", []),
+            "note": "按空位得分率 × 配分折算"}
+
+
+def score_text_weighted(llm_result: dict, rubric_total: float) -> dict:
+    """文本题：LLM 按细则逐项判分，直接求和并截断到配分。"""
+    if llm_result.get("pending"):
+        return {"earned": 0.0, "method": "llm", "pending": True,
+                "items": [], "note": "未配置大模型接口，该题待评分（按 0 分计）"}
+    items = llm_result.get("items", [])
+    try:
+        if items:
+            earned = min(sum(float(i.get("score", 0)) for i in items), rubric_total)
+        else:
+            # 无逐项结果时回退 grader 预算的 earned，并截断到配分
+            earned = min(float(llm_result.get("earned", 0)), rubric_total)
+    except (TypeError, ValueError):
+        earned = 0.0
+    return {"earned": round(earned, 1), "method": "llm", "pending": False,
+            "items": items, "overall_comment": llm_result.get("overall_comment", ""),
+            "model": llm_result.get("model", ""),
+            "note": "AI 判分仅供参考，请对照评分细则复核"}
