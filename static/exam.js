@@ -56,6 +56,12 @@ function stopTimer() { if (examState.timer) { clearInterval(examState.timer); ex
 async function openExam(id) {
   const r = await (await fetch(`/api/exam/${id}`)).json();
   if (r.detail) { openExamResult(id); return; }  // 已交卷 → 成绩单
+  if (r.status === 'paused') {
+    const rr = await (await fetch(`/api/exam/${id}/resume`, { method: 'POST' })).json();
+    if (rr.detail) { alert(rr.detail); return; }
+    r.status = rr.status;
+    r.remaining_seconds = rr.remaining_seconds;
+  }
   examState.id = id; examState.paper = r; examState.cur = 0;
   renderExam();
 }
@@ -185,6 +191,8 @@ async function examSave(showMsg) {
     method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
   })).json();
   if (r.detail) { alert(r.detail); return; }
+  examState.paper.questions[examState.cur].answer = Object.assign(
+    {}, examState.paper.questions[examState.cur].answer || {}, collectCurrentAnswer());
   if (showMsg) alert('已保存，可暂停退出后下次续考。');
 }
 
