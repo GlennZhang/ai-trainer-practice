@@ -384,46 +384,14 @@ def llm_status():
 @app.post("/api/questions/{qid}/grade-text")
 def grade_text(qid: str, req: TextGradeReq):
     """文本题：AI 大模型对照评分细则与参考答卷评分。"""
-    import os
-    api_key = os.environ.get("LLM_API_KEY") or os.environ.get("OPENAI_API_KEY")
-    base_url = os.environ.get("LLM_BASE_URL") or os.environ.get("OPENAI_BASE_URL")
-    model = os.environ.get("LLM_MODEL", "glm-4.6")
-    question_md = read_md(qid, "question") or ""
-    rubric_md = read_md(qid, "rubric") or ""
-    sheet_md = read_md(qid, "answer-sheet") or ""
-    if not api_key:
-        raise HTTPException(400, "未配置大模型接口。请设置环境变量 LLM_API_KEY（可选 LLM_BASE_URL、LLM_MODEL）后重启服务。")
+    import llm as llm_mod
 
-    from openai import OpenAI
-    client = OpenAI(api_key=api_key, base_url=base_url) if base_url else OpenAI(api_key=api_key)
-    prompt = f"""你是人工智能训练师（三级）操作技能考核的阅卷老师。请根据评分细则给学生的答案打分。
-
-## 试题
-{question_md}
-
-## 评分细则
-{rubric_md}
-
-## 参考答卷
-{sheet_md}
-
-## 学生答案
-{req.answer}
-
-请按以下 JSON 格式输出（不要输出其他内容）：
-{{"total": 满分, "earned": 得分, "items": [{{"item": "细则编号或要点", "score": 该项得分, "full": 该项满分, "comment": "简短评语"}}], "overall_comment": "总体评价与改进建议"}}"""
     try:
-        resp = client.chat.completions.create(
-            model=model,
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0.1,
-        )
-        text = resp.choices[0].message.content.strip()
-        m = re.search(r"\{.*\}", text, re.S)
-        data = json.loads(m.group(0)) if m else {"error": "解析失败", "raw": text}
-    except Exception as e:
+        data = llm_mod.grade_text(qid, req.answer)
+    except llm_mod.LLMNotConfigured as e:
+        raise HTTPException(400, str(e))
+    except llm_mod.LLMError as e:
         raise HTTPException(500, f"大模型调用失败: {e}")
-    data["model"] = model
     att = load_attempt(qid) or {"qid": qid, "history": []}
     att["text_answer"] = req.answer
     att["text_result"] = data
