@@ -129,8 +129,11 @@ function switchQ(i, autosave = true) {
     const cells = q.answer && q.answer.cells ? q.answer.cells : (q.cells || []);
     area.innerHTML = cells.map((src, j) => `
       <div class="cellbox">
-        <div class="label"><span>In [${j + 1}]</span><span class="kbd-hint">Tab 缩进 · 考中不可运行评分，交卷后统一判分</span></div>
+        <div class="label"><span>In [${j + 1}]</span><span>
+          <button class="mini" onclick="examRunCell(${j})" id="exrunbtn-${j}" title="从头执行到本格并显示输出">▶ 运行</button>
+          <span class="kbd-hint">Tab 缩进 · 运行验证后请截图/导出，交卷时统一评分</span></span></div>
         <textarea id="excell-${j}" spellcheck="false">${esc(src)}</textarea>
+        <div class="cellout" id="exout-${j}"></div>
       </div>`).join('') + `
       <h2 style="font-size:14px;margin:14px 0 6px">✍️ 文字作答区（本题答题卷内容，如规范/报告）</h2>
       <textarea id="extext" style="width:100%;min-height:160px;padding:12px;border:1px solid var(--line);border-radius:6px;font-size:14px;line-height:1.8;" placeholder="若本题要求提交 docx 答题卷，在此填写其文字内容…">${esc((q.answer && q.answer.text_answer) || '')}</textarea>`;
@@ -181,6 +184,38 @@ function collectCurrentAnswer() {
     return { outline_fills: out };
   }
   return { text_answer: $(`#extext`).value };
+}
+
+/* 考中运行代码（与练习模式同款无状态执行；只显示输出，不判分） */
+async function examRunCell(i) {
+  const btn = $(`#exrunbtn-${i}`);
+  btn.disabled = true; btn.textContent = '⏳';
+  const qid = examState.paper.questions[examState.cur].qid;
+  try {
+    const r = await (await fetch(`/api/questions/${qid}/run-cell`, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ cells: collectCurrentAnswer().cells, upto: i })
+    })).json();
+    if (r.detail) { alert(r.detail); return; }
+    // 清空所有输出区，将执行结果集中显示在所点单元格下方
+    document.querySelectorAll('.cellout').forEach(el => { el.style.display = 'none'; el.textContent = ''; });
+    const out = $(`#exout-${i}`);
+    const parts = (r.cell_reports || []).map((c, j) => {
+      let t = '';
+      if (c.stdout) t += c.stdout;
+      if (c.has_image) t += (t ? '\n' : '') + '[图像输出]';
+      if (c.error) t += (t ? '\n' : '') + `❌ ${c.error}`;
+      return t ? `── In [${j+1}] ──\n${t}` : '';
+    }).filter(Boolean);
+    const hasErr = (r.cell_reports || []).some(c => c.error);
+    if (parts.length) {
+      out.style.display = 'block';
+      out.classList.toggle('err', hasErr);
+      out.textContent = parts.join('\n');
+      out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  } catch (e) { alert('运行失败: ' + e); }
+  finally { btn.disabled = false; btn.textContent = '▶ 运行'; }
 }
 
 async function examSave(showMsg) {
