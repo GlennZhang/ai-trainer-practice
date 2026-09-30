@@ -264,6 +264,7 @@ async function openExamResult(id) {
 }
 
 function renderResult(r) {
+  examState.result = r;
   const rows = r.questions.map((g, i) => `
     <tr>
       <td><span style="font-family:var(--font-mono)">${g.qid}</span> ${esc(g.title)}</td>
@@ -271,7 +272,7 @@ function renderResult(r) {
       <td>${esc(g.unit_name)}</td>
       <td>${g.method === 'rate-fallback' ? '<span style="color:#c47f00">折算计分</span>' : esc(g.method)}${g.pending ? ' · <span style="color:#c47f00">待评分</span>' : ''}</td>
       <td>${esc(g.note || '')}</td>
-      <td><button class="mini" onclick="reviewQuestion('${g.qid}')">解析</button></td>
+      <td><button class="mini" onclick="reviewQuestion(${i})">解析</button></td>
     </tr>`).join('');
   $('#main').innerHTML = `
     <div class="score-banner ${r.passed ? 'good' : 'bad'}">
@@ -285,12 +286,77 @@ function renderResult(r) {
         <tr><th style="width:34%">试题</th><th>得分</th><th>单元</th><th>计分方式</th><th>说明</th><th></th></tr>
         ${rows}
       </table>
-      <div class="hint">「解析」跳转练习视图查看参考答案、逐步解析与逐空明细（已解锁）。计分方式为"折算计分"的题存在 ±2 分级误差；AI 判分题请对照评分细则复核。</div>
+      <div class="hint">「解析」展开本题逐空评分明细（你的填写 vs 参考答案）。计分方式为"折算计分"的题存在 ±2 分级误差；AI 判分题请对照评分细则复核。</div>
       <div class="actions" style="margin-top:12px">
         <button class="primary" onclick="examHome()">← 返回模拟考试</button>
       </div>
-    </div>`;
+    </div>
+    <div class="card" id="review-panel" style="display:none"></div>`;
   loadQuestions();
 }
 
-function reviewQuestion(qid) { openQuestion(qid); }
+/* 成绩单页内逐题解析：逐空对照（你的填写 vs 参考答案），可返回成绩单 */
+function reviewQuestion(idx) {
+  const g = examState.result.questions[idx];
+  const panel = $('#review-panel');
+  let body = '';
+  const d = g.detail || {};
+
+  if (g.method === 'blank') {
+    body = '<p class="hint">本题未作答。</p>';
+  } else if (d.blank_results && d.blank_results.length) {
+    // 代码题：按细则分组逐空对照
+    const rows = [];
+    let lastKey = null;
+    d.blank_results.forEach(b => {
+      const key = b.section + '|' + b.cell + ':' + Math.floor(b.line / 6);
+      if (b.section && key !== lastKey) {
+        rows.push(`<tr class="section-row"><td colspan="4">${esc(b.section)}</td></tr>`);
+        lastKey = key;
+      }
+      const mark = b.correct ? '<span class="ok">✓</span>' : '<span class="no">✗</span>';
+      const stu = b.student_fill === null ? '<i style="color:#999">未识别</i>' : esc(b.student_fill || '(空)');
+      rows.push(`<tr><td class="code">${esc(b.skeleton_line.trim()).replace(/_{4,}/g, m => `<u style="color:#888">${m}</u>`)}</td>
+        <td class="code">${stu}</td><td class="code">${esc(b.expected || '—')}</td><td>${mark}</td></tr>`);
+    });
+    const files = d.stdout_match === undefined ? '' :
+      `<div class="hint">输出比对：${d.stdout_match ? '<span class="ok">✓ 与参考输出一致</span>' : '<span class="no">✗ 不一致</span>'}${d.exec_error ? ' · 执行错误: ' + esc(String(d.exec_error).slice(0, 120)) : ''}</div>`;
+    body = `${files}
+      <table class="blanks"><tr><th style="width:42%">题目代码（空位）</th><th style="width:22%">你的填写</th><th style="width:26%">参考答案</th><th>结果</th></tr>${rows.join('')}</table>`;
+    if (d.text_partial) {
+      const tp = d.text_partial;
+      body += `<h2 style="font-size:14px;margin:14px 0 6px">✍️ 文字作答部分（AI 评分${tp.pending ? ' · 待评分' : ''}）</h2>
+        ${tp.pending ? '<p class="hint">' + esc(tp.note || '待评分') + '</p>' : `
+        <table class="blanks"><tr><th style="width:30%">评分项</th><th>得分</th><th>评语</th></tr>
+        ${(tp.items || []).map(it => `<tr><td>${esc(it.item)}</td><td>${it.score} / ${it.full}</td><td>${esc(it.comment || '')}</td></tr>`).join('')}</table>`}`;
+    }
+  } else if (d.items && d.items.length && d.items[0].yours !== undefined) {
+    // 大纲填空题：逐空对照
+    body = `<table class="blanks"><tr><th style="width:20%">章节</th><th style="width:32%">你的填写</th><th style="width:38%">参考答案</th><th>结果</th></tr>
+      ${d.items.map(it => `<tr><td>${esc(it.section)}</td>
+        <td class="code">${esc(it.yours) || '<i>（未填）</i>'}</td>
+        <td class="code">${esc(it.expected)}</td>
+        <td>${it.earned ? '<span class="ok">✓</span>' : '<span class="no">✗</span>'}</td></tr>`).join('')}</table>`;
+  } else if (d.items && d.items.length) {
+    // 文本题：AI 逐项评分
+    body = `${d.overall_comment ? `<p style="font-size:13.5px;line-height:1.7"><b>总体评语：</b>${esc(d.overall_comment)}</p>` : ''}
+      <table class="blanks"><tr><th style="width:30%">评分项</th><th>得分</th><th>评语</th></tr>
+      ${d.items.map(it => `<tr><td>${esc(it.item)}</td><td>${it.score} / ${it.full}</td><td>${esc(it.comment || '')}</td></tr>`).join('')}</table>
+      <p class="hint">AI 判分仅供参考，请对照评分细则复核。</p>`;
+  } else {
+    body = '<p class="hint">本题无逐空明细（整体计分）。</p>';
+  }
+
+  panel.innerHTML = `
+    <h2>🔍 ${g.qid} ${esc(g.title)}
+      <span class="tag">${g.earned} / ${g.points} 分 · ${esc(g.note || '')}</span>
+      <button class="mini" style="margin-left:auto" onclick="panel.style.display='none';window.scrollTo(0,0)">▲ 收起</button>
+    </h2>
+    ${body}
+    <div class="actions" style="margin-top:10px">
+      <button onclick="openQuestion('${g.qid}')">📖 在练习视图中查看逐步解析</button>
+      <span class="hint" style="align-self:center">练习视图可随时点顶部「📝 模拟考试」或历史成绩单返回</span>
+    </div>`;
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior: 'smooth' });
+}
